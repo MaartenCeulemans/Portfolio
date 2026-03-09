@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae – Maarten Ceulemans</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#ffffff',
+            'background-secondary': '#ededed',
+            'text-primary': '#323232',
+            accent: '#ffae00',
+            border: 'rgba(50,50,50,0.1)',
+          },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body { background: #e8e8e8; }
+
+    .pdf-frame {
+      width: 100%;
+      height: calc(100vh - 200px);
+      min-height: 680px;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+      display: block;
+      background: white;
+    }
+
+    @media print {
+      nav, .no-print { display: none !important; }
+      body { background: white; padding: 0; }
+      .pdf-frame { height: 100vh; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="text-text-primary min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+    <a href="index.html" class="text-xl font-semibold text-text-primary">Portfolio<span class="text-accent">.</span></a>
+    <div class="flex items-center gap-8">
+      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Portfolio</a>
+      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Page content -->
+  <div class="pt-28 pb-12 px-6">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Header boven de PDF -->
+      <div class="no-print flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2 text-text-primary/50 text-sm mb-1">
+            <a href="about.html" class="hover:text-accent transition-colors inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-left text-xs"></i> Over Mij
+            </a>
+            <span>/</span>
+            <span class="text-text-primary font-medium">CV</span>
+          </div>
+          <h1 class="text-2xl font-light text-text-primary">
+            Curriculum <span class="font-semibold">Vitae</span>
+          </h1>
+          <p class="text-sm text-text-primary/50 mt-0.5">Maarten Ceulemans — 2026</p>
+        </div>
+        <a href="CV_Maarten_Ceulemans.pdf"
+           download="CV_Maarten_Ceulemans.pdf"
+           class="inline-flex items-center gap-2.5 bg-accent text-white font-semibold text-sm px-6 py-3 rounded-full shadow-lg hover:bg-accent/90 hover:scale-105 transition-all flex-shrink-0">
+          <i class="fa-solid fa-download"></i>
+          Download PDF
+        </a>
+      </div>
+
+      <!-- PDF iframe -->
+      <iframe
+        class="pdf-frame"
+        src="CV_Maarten_Ceulemans.pdf"
+        title="CV Maarten Ceulemans">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:400px;gap:16px;background:white;border-radius:16px;padding:32px;text-align:center;">
+          <i class="fa-solid fa-file-pdf" style="font-size:3rem;color:#ffae00;"></i>
+          <p style="font-family:'Plus Jakarta Sans',sans-serif;color:#323232;">Je browser ondersteunt geen inline PDF-weergave.</p>
+          <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf"
+             style="display:inline-flex;align-items:center;gap:8px;background:#ffae00;color:white;padding:12px 24px;border-radius:99px;font-weight:600;text-decoration:none;">
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+        </div>
+      </iframe>
+
+      <!-- Footer onder de PDF -->
+      <div class="no-print flex items-center justify-center gap-4 mt-6">
+        <a href="about.html"
+           class="inline-flex items-center gap-2 text-sm font-medium text-text-primary/60 hover:text-accent transition-colors">
+          <i class="fa-solid fa-arrow-left text-xs"></i> Terug naar Over Mij
+        </a>
+        <span class="text-text-primary/20">|</span>
+        <a href="CV_Maarten_Ceulemans.pdf"
+           download="CV_Maarten_Ceulemans.pdf"
+           class="inline-flex items-center gap-2 text-sm font-medium text-text-primary/60 hover:text-accent transition-colors">
+          <i class="fa-solid fa-download text-xs"></i> Download als PDF
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="no-print py-6 px-6 border-t border-border text-center text-text-primary/40 text-sm">
+    &copy; 2026 Design By Maarten — Alle rechten voorbehouden.
+  </footer>
+
+</body>
+</html>

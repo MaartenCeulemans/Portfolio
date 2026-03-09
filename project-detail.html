@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Detail – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#ffffff',
+            'background-secondary': '#ededed',
+            'text-primary': '#323232',
+            accent: '#ffae00',
+            border: 'rgba(50,50,50,0.1)',
+          },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-background text-text-primary">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+    <a href="index.html" class="text-xl font-semibold text-text-primary">Portfolio<span class="text-accent">.</span></a>
+    <div class="flex items-center gap-8">
+      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium text-accent">Portfolio</a>
+      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  <div class="min-h-screen py-32 px-6">
+    <div class="container mx-auto max-w-6xl">
+
+      <!-- Back -->
+      <div class="mb-12 fade-up visible">
+        <a href="portfolio.html" class="inline-flex items-center gap-2 text-text-primary hover:text-accent transition-colors duration-300">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Terug naar portfolio</span>
+        </a>
+      </div>
+
+      <!-- Project Header -->
+      <div class="mb-12 fade-up visible" style="transition-delay:0.1s">
+        <span id="proj-category" class="inline-block px-4 py-1.5 bg-accent text-white rounded-full text-sm font-medium mb-4"></span>
+        <h1 id="proj-title" class="text-5xl md:text-6xl font-light text-text-primary mb-4"></h1>
+        <p id="proj-description" class="text-xl text-text-primary/70 leading-relaxed"></p>
+        <div class="grid md:grid-cols-3 gap-8 py-8 border-t border-b border-border mt-8">
+          <div>
+            <h3 class="text-sm font-medium text-text-primary/60 mb-2">Jaar</h3>
+            <p id="proj-year" class="text-lg text-text-primary"></p>
+          </div>
+          <div>
+            <h3 class="text-sm font-medium text-text-primary/60 mb-2">Opdrachtgever</h3>
+            <p id="proj-client" class="text-lg text-text-primary"></p>
+          </div>
+          <div>
+            <h3 class="text-sm font-medium text-text-primary/60 mb-2">Tags</h3>
+            <div id="proj-tags" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="mb-12 fade-up visible" style="transition-delay:0.3s">
+        <h2 class="text-3xl font-light text-text-primary mb-8">Foto <span class="font-semibold">album</span></h2>
+        <div id="proj-gallery" class="grid md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- Lightbox -->
+      <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 items-center justify-center">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-accent transition-colors">
+          <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <button onclick="prevImage()" class="absolute left-6 text-white hover:text-accent transition-colors">
+          <i class="fa-solid fa-chevron-left text-5xl"></i>
+        </button>
+        <div class="max-w-5xl max-h-[90vh] px-20">
+          <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain" />
+          <p id="lightbox-counter" class="text-white text-center mt-4"></p>
+        </div>
+        <button onclick="nextImage()" class="absolute right-6 text-white hover:text-accent transition-colors">
+          <i class="fa-solid fa-chevron-right text-5xl"></i>
+        </button>
+      </div>
+
+      <!-- Details -->
+      <div class="mb-20 fade-up visible" style="transition-delay:0.5s">
+        <h2 class="text-3xl font-light text-text-primary mb-6">Over dit <span class="font-semibold">project</span></h2>
+        <p id="proj-details" class="text-lg text-text-primary/80 leading-relaxed max-w-3xl"></p>
+      </div>
+
+      <!-- Prev / Next navigation -->
+      <div class="flex items-center justify-between pt-12 border-t border-border fade-up visible" style="transition-delay:0.7s">
+        <div id="prev-link"></div>
+        <a href="portfolio.html" class="px-6 py-3 bg-background-secondary text-text-primary rounded-full hover:bg-accent hover:text-white transition-all duration-300 font-medium">
+          Alle projecten
+        </a>
+        <div id="next-link"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="py-8 px-6 border-t border-border text-center text-text-primary/50 text-sm">
+    &copy; 2026 Design By Maarten - Alle rechten voorbehouden.
+  </footer>
+
+  <script src="js/project-detail.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welkom - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#ffffff',
+            'background-secondary': '#ededed',
+            foreground: '#323232',
+            'text-primary': '#323232',
+            accent: '#ffae00',
+            'accent-foreground': '#ffffff',
+            border: 'rgba(50,50,50,0.1)',
+          },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-background text-text-primary min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+    <a href="index.html" class="text-xl font-semibold text-text-primary">Portfolio<span class="text-accent">.</span></a>
+    <div class="flex items-center gap-8">
+      <a href="index.html"     class="text-sm font-medium text-accent">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Portfolio</a>
+      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-20 right-20 w-96 h-96 bg-accent rounded-full blur-3xl opacity-5"></div>
+      <div class="absolute bottom-20 left-20 w-96 h-96 bg-accent rounded-full blur-3xl opacity-5"></div>
+    </div>
+
+    <div class="container mx-auto max-w-6xl relative z-10 text-center space-y-8 pt-20">
+      <!-- Headline -->
+      <h1 class="text-6xl md:text-7xl lg:text-8xl font-light text-text-primary leading-tight fade-up visible">
+        Hallo, ik ben<br />
+        <span class="font-semibold gradient-text">Maarten</span>
+      </h1>
+
+      <!-- Introduction -->
+      <p class="text-xl md:text-2xl text-text-primary/70 max-w-3xl mx-auto leading-relaxed fade-up visible" style="transition-delay:0.4s">
+        Informatica student, fotograaf en webdeveloper. Fijn dat je mijn portfolio bezoekt, neem gerust een kijkje in mijn werk of neem contact op.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8 fade-up visible" style="transition-delay:0.6s">
+        <a href="portfolio.html" class="btn-primary group inline-flex items-center gap-3 bg-accent text-white px-10 py-5 rounded-full shadow-lg text-lg font-medium">
+          Bekijk portfolio
+          <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+        </a>
+        <a href="contact.html" class="inline-flex items-center gap-3 bg-background-secondary text-text-primary px-10 py-5 rounded-full hover:bg-text-primary hover:text-white transition-all duration-300 shadow-md text-lg font-medium">
+          Neem contact op
+        </a>
+      </div>
+
+      <!-- Decorative line -->
+      <div class="h-1 bg-accent mx-auto mt-16 expand-line rounded-full"></div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 scroll-indicator">
+      <div class="w-6 h-10 border-2 border-accent rounded-full flex items-start justify-center p-2">
+        <div class="w-1.5 h-1.5 bg-accent rounded-full bounce-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-32 px-6 bg-background-secondary">
+    <div class="container mx-auto max-w-6xl">
+      <div class="text-center mb-16 fade-up">
+        <h2 class="text-4xl md:text-5xl font-light text-text-primary mb-4">Wat ik <span class="font-semibold">doe</span></h2>
+        <p class="text-lg text-text-primary/70 max-w-2xl mx-auto">Van concept tot realisatie, ik bied een breed scala aan creatieve diensten</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Photography -->
+        <div class="hover-lift bg-background p-8 rounded-2xl shadow-lg group fade-up">
+          <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent transition-all duration-300">
+            <i class="fa-solid fa-camera text-2xl text-accent group-hover:text-white transition-colors"></i>
+          </div>
+          <h3 class="text-2xl font-semibold text-text-primary mb-4">Fotografie</h3>
+          <p class="text-text-primary/70 leading-relaxed">Professionele fotografie voor events, portretten en commerciële doeleinden</p>
+        </div>
+        <!-- Webdesign -->
+        <div class="hover-lift bg-background p-8 rounded-2xl shadow-lg group fade-up" style="transition-delay:0.2s">
+          <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent transition-all duration-300">
+            <i class="fa-solid fa-palette text-2xl text-accent group-hover:text-white transition-colors"></i>
+          </div>
+          <h3 class="text-2xl font-semibold text-text-primary mb-4">Webdesign</h3>
+          <p class="text-text-primary/70 leading-relaxed">Moderne, responsive websites die jouw merk tot leven brengen</p>
+        </div>
+        <!-- Programming -->
+        <div class="hover-lift bg-background p-8 rounded-2xl shadow-lg group fade-up" style="transition-delay:0.4s">
+          <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent transition-all duration-300">
+            <i class="fa-solid fa-code text-2xl text-accent group-hover:text-white transition-colors"></i>
+          </div>
+          <h3 class="text-2xl font-semibold text-text-primary mb-4">Programming</h3>
+          <p class="text-text-primary/70 leading-relaxed">Custom applicaties en platforms gebouwd met de nieuwste technologieën</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="py-32 px-6">
+    <div class="container mx-auto max-w-7xl">
+      <div class="text-center mb-16 fade-up">
+        <h2 class="text-4xl md:text-5xl font-light text-text-primary mb-4">Uitgelicht <span class="font-semibold">werk</span></h2>
+        <p class="text-lg text-text-primary/70 max-w-2xl mx-auto">Een selectie van mijn meest recente projecten</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <!-- Project 1 -->
+        <a href="project-detail.html" class="img-zoom group block relative overflow-hidden rounded-2xl bg-background-secondary shadow-lg hover:shadow-2xl transition-shadow duration-500 fade-up">
+          <div class="aspect-[3/4] bg-gradient-to-br from-stone-200 to-stone-400 relative">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Berglandschap" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-text-primary via-text-primary/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300">
+              <div class="absolute bottom-0 left-0 right-0 p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Fotografie</span>
+                <h3 class="text-xl font-semibold mb-2">Berglandschap Serie</h3>
+                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Een reeks landschapsfoto's uit de Alpen</p>
+              </div>
+            </div>
+          </div>
+        </a>
+        <!-- Project 2 -->
+        <a href="project-detail.html" class="img-zoom group block relative overflow-hidden rounded-2xl bg-background-secondary shadow-lg hover:shadow-2xl transition-shadow duration-500 fade-up" style="transition-delay:0.15s">
+          <div class="aspect-[3/4] relative">
+            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80" alt="Webdesign" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-text-primary via-text-primary/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300">
+              <div class="absolute bottom-0 left-0 right-0 p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Webdesign</span>
+                <h3 class="text-xl font-semibold mb-2">Brand Identity Redesign</h3>
+                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Complete visuele identiteit voor een startup</p>
+              </div>
+            </div>
+          </div>
+        </a>
+        <!-- Project 3 -->
+        <a href="project-detail.html" class="img-zoom group block relative overflow-hidden rounded-2xl bg-background-secondary shadow-lg hover:shadow-2xl transition-shadow duration-500 fade-up" style="transition-delay:0.3s">
+          <div class="aspect-[3/4] relative">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14431b9?w=600&q=80" alt="Programming" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-text-primary via-text-primary/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300">
+              <div class="absolute bottom-0 left-0 right-0 p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Programming</span>
+                <h3 class="text-xl font-semibold mb-2">E-commerce Platform</h3>
+                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Full-stack webshop met custom CMS</p>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="text-center fade-up">
+        <a href="portfolio.html" class="inline-flex items-center gap-2 text-accent hover:gap-4 transition-all duration-300 text-lg font-medium">
+          <span>Bekijk alle projecten</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-32 px-6">
+    <div class="container mx-auto max-w-4xl">
+      <div class="bg-gradient-to-br from-background-secondary to-amber-50 rounded-3xl p-12 md:p-16 text-center shadow-2xl border border-accent/10 fade-up">
+        <i class="fa-solid fa-people-group text-5xl text-accent mb-6 block"></i>
+        <h2 class="text-4xl md:text-5xl font-light text-text-primary mb-6">Laten we <span class="font-semibold">samenwerken</span></h2>
+        <p class="text-xl text-text-primary/70 mb-10 max-w-2xl mx-auto leading-relaxed">Heb je een project in gedachten? Of gewoon een vraag? Ik hoor graag van je. Laten we samen iets moois creëren.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="contact.html" class="btn-primary inline-flex items-center gap-3 bg-accent text-white px-10 py-5 rounded-full shadow-lg text-lg font-medium">
+            Start een project
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="about.html" class="inline-flex items-center gap-3 text-text-primary px-10 py-5 rounded-full hover:text-accent transition-colors duration-300 text-lg font-medium">
+            Meer over mij
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-border text-center text-text-primary/50 text-sm">
+    &copy; 2026 Design By Maarten - Alle rechten voorbehouden.
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
