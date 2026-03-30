@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mijn werk - Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Projecten - Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="shortcut icon" type="image/png" href="images/favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -23,140 +26,148 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body class="bg-background text-text-primary">
 
-  <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
-    <a href="index.html" class="text-xl font-semibold text-text-primary">Portfolio<span class="text-accent">.</span></a>
-    <div class="flex items-center gap-8">
-      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium text-accent">Portfolio</a>
-      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
-      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary tracking-tight">
+
+  <nav
+    class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+    <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
+  
+    <button id="menu-btn" class="md:hidden text-text-primary focus:outline-none">
+      <i class="fa-solid fa-bars text-2xl"></i>
+    </button>
+  
+    <div id="nav-menu"
+      class="hidden absolute top-full left-0 right-0 bg-white border-b border-border p-6 flex-col gap-6 shadow-xl md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:border-none md:p-0 md:shadow-none md:items-center">
+      <a href="index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium hover:text-accent transition-colors">Portfolio</a>
+      <a href="about.html" class="text-sm font-medium hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"
+        class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full text-center hover:bg-accent/90 transition-colors">Contact</a>
     </div>
   </nav>
 
-  <div class="min-h-screen py-32 px-6">
-    <div class="container mx-auto max-w-7xl">
+  <main class="min-h-screen pt-32 pb-24 px-6">
+    <div class="container mx-auto max-w-6xl">
 
-      <!-- Header -->
-      <div class="mb-16 text-center fade-up visible">
-        <h1 class="text-5xl md:text-6xl font-light text-text-primary mb-6">Mijn <span class="font-semibold">portfolio</span></h1>
-        <p class="text-xl text-text-primary/70 max-w-2xl mx-auto">Een selectie van mijn recente werk in fotografie, webdesign en programmeren</p>
+      <div class="mb-12 text-center animate-fade-up">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-text-primary mb-4">Mijn <span class="font-light">Portfolio</span></h1>
+        <p class="text-lg text-text-primary/70 max-w-xl mx-auto">Een verzameling van schoolprojecten, fotografie, webdesign en persoonlijke opdrachten.</p>
       </div>
 
-      <!-- Filter Buttons -->
-      <div class="flex flex-wrap justify-center gap-4 mb-16 fade-up visible" style="transition-delay:0.3s">
-        <button onclick="filterProjects('all')"         id="btn-all"         class="filter-btn px-6 py-3 rounded-full bg-accent text-white shadow-lg font-medium">Alles</button>
-        <button onclick="filterProjects('photography')" id="btn-photography" class="filter-btn px-6 py-3 rounded-full bg-background-secondary text-text-primary hover:bg-accent/20 font-medium">Fotografie</button>
-        <button onclick="filterProjects('webdesign')"   id="btn-webdesign"   class="filter-btn px-6 py-3 rounded-full bg-background-secondary text-text-primary hover:bg-accent/20 font-medium">Webdesign</button>
-        <button onclick="filterProjects('programming')" id="btn-programming" class="filter-btn px-6 py-3 rounded-full bg-background-secondary text-text-primary hover:bg-accent/20 font-medium">Programming</button>
+      <div class="flex flex-wrap justify-center gap-3 mb-16 animate-fade-up" style="animation-delay: 0.1s">
+        <button onclick="filterOverview('all')" class="px-5 py-2.5 rounded-full bg-accent text-white font-semibold shadow-soft filter-btn" id="filter-all">Alles</button>
+        <button onclick="filterOverview('photography')" class="px-5 py-2.5 rounded-full bg-background-secondary text-text-primary/80 font-semibold hover:bg-accent/20 transition-colors filter-btn" id="filter-photography">Fotografie</button>
+        <button onclick="filterOverview('webdesign')" class="px-5 py-2.5 rounded-full bg-background-secondary text-text-primary/80 font-semibold hover:bg-accent/20 transition-colors filter-btn" id="filter-webdesign">Webdesign</button>
+        <button onclick="filterOverview('school')" class="px-5 py-2.5 rounded-full bg-background-secondary text-text-primary/80 font-semibold hover:bg-accent/20 transition-colors filter-btn" id="filter-school">Schoolproject</button>
+        <button onclick="filterOverview('personal')" class="px-5 py-2.5 rounded-full bg-background-secondary text-text-primary/80 font-semibold hover:bg-accent/20 transition-colors filter-btn" id="filter-personal">Persoonlijk project</button>
       </div>
 
-      <!-- Projects Grid -->
-      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-up" style="animation-delay: 0.2s"></div>
 
-        <div class="project-card fade-up visible" data-category="photography">
-          <a href="project-detail.html?id=1" class="img-zoom group block relative overflow-hidden rounded-2xl aspect-[4/3] bg-background-secondary">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Berglandschap" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-text-primary/90 via-text-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-sm font-medium mb-3">Fotografie</span>
-                <h3 class="text-2xl font-semibold mb-2">Berglandschap Serie</h3>
-                <p class="text-white/80 leading-relaxed">Een reeks landschapsfoto's uit de Alpen</p>
-              </div>
-            </div>
-            <div class="absolute top-4 right-4 px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">2024</div>
-          </a>
-        </div>
-
-        <div class="project-card fade-up visible" data-category="webdesign" style="transition-delay:0.1s">
-          <a href="project-detail.html?id=2" class="img-zoom group block relative overflow-hidden rounded-2xl aspect-[4/3] bg-background-secondary">
-            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80" alt="Brand Identity" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-text-primary/90 via-text-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-sm font-medium mb-3">Webdesign</span>
-                <h3 class="text-2xl font-semibold mb-2">Brand Identity Redesign</h3>
-                <p class="text-white/80 leading-relaxed">Complete visuele identiteit voor een startup</p>
-              </div>
-            </div>
-            <div class="absolute top-4 right-4 px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">2024</div>
-          </a>
-        </div>
-
-        <div class="project-card fade-up visible" data-category="programming" style="transition-delay:0.2s">
-          <a href="project-detail.html?id=3" class="img-zoom group block relative overflow-hidden rounded-2xl aspect-[4/3] bg-background-secondary">
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14431b9?w=600&q=80" alt="E-commerce" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-text-primary/90 via-text-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-sm font-medium mb-3">Programming</span>
-                <h3 class="text-2xl font-semibold mb-2">E-commerce Platform</h3>
-                <p class="text-white/80 leading-relaxed">Full-stack webshop met custom CMS</p>
-              </div>
-            </div>
-            <div class="absolute top-4 right-4 px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">2024</div>
-          </a>
-        </div>
-
-        <div class="project-card fade-up visible" data-category="photography" style="transition-delay:0.3s">
-          <a href="project-detail.html?id=4" class="img-zoom group block relative overflow-hidden rounded-2xl aspect-[4/3] bg-background-secondary">
-            <img src="https://images.unsplash.com/photo-1471879832106-c7ab9e0cee23?w=600&q=80" alt="Portret" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-text-primary/90 via-text-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-sm font-medium mb-3">Fotografie</span>
-                <h3 class="text-2xl font-semibold mb-2">Portret Collectie</h3>
-                <p class="text-white/80 leading-relaxed">Authentieke portretfotografie sessies</p>
-              </div>
-            </div>
-            <div class="absolute top-4 right-4 px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">2023</div>
-          </a>
-        </div>
-
-        <div class="project-card fade-up visible" data-category="webdesign" style="transition-delay:0.4s">
-          <a href="project-detail.html?id=5" class="img-zoom group block relative overflow-hidden rounded-2xl aspect-[4/3] bg-background-secondary">
-            <img src="https://images.unsplash.com/photo-1558655146-364adaf1fcc9?w=600&q=80" alt="Mobile App" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-text-primary/90 via-text-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-sm font-medium mb-3">Webdesign</span>
-                <h3 class="text-2xl font-semibold mb-2">Mobile App UI</h3>
-                <p class="text-white/80 leading-relaxed">Intuïtief interface design voor een fitness app</p>
-              </div>
-            </div>
-            <div class="absolute top-4 right-4 px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">2023</div>
-          </a>
-        </div>
-
-        <div class="project-card fade-up visible" data-category="programming" style="transition-delay:0.5s">
-          <a href="project-detail.html?id=6" class="img-zoom group block relative overflow-hidden rounded-2xl aspect-[4/3] bg-background-secondary">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Dashboard" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-text-primary/90 via-text-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-sm font-medium mb-3">Programming</span>
-                <h3 class="text-2xl font-semibold mb-2">Analytics Dashboard</h3>
-                <p class="text-white/80 leading-relaxed">Real-time data visualisatie platform</p>
-              </div>
-            </div>
-            <div class="absolute top-4 right-4 px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">2023</div>
-          </a>
-        </div>
-
-      </div>
-
-      <!-- Empty state -->
-      <div id="empty-state" class="hidden text-center py-20">
+      <div id="empty-state" class="hidden text-center py-20 animate-fade-up">
         <p class="text-text-primary/60 text-lg">Geen projecten gevonden in deze categorie.</p>
       </div>
 
     </div>
-  </div>
+  </main>
 
-  <footer class="py-8 px-6 border-t border-border text-center text-text-primary/50 text-sm">
+  <footer class="py-10 border-t border-border text-center text-text-primary/50 text-sm">
     &copy; 2026 Design By Maarten - Alle rechten voorbehouden.
   </footer>
 
-  <script src="js/portfolio.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/projects.js"></script>
+  <script>
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const emptyState = document.getElementById('empty-state');
+      grid.innerHTML = '';
+
+      // SLIMMERE FILTER: Kijkt of de filter in de categorie-lijst van het project zit
+      const filtered = myProjects.filter(p => {
+        if (filter === 'all') return true;
+        return p.category.includes(filter); // Checkt of bijv. 'school' in de lijst zit
+      });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      filtered.forEach(p => {
+        const hasImage = p.image && p.image.trim() !== "";
+
+        // Vertaal alle categorieën uit de array naar nette Nederlandse tekst
+        const categoryTranslations = {
+          'photography': 'Fotografie',
+          'webdesign': 'Webdesign',
+          'school': 'Schoolproject',
+          'personal': 'Persoonlijk Project'
+        };
+
+        // Maak er een mooie kommagestuurde tekst van (bijv. "Webdesign, Schoolproject")
+        const niceCategoryNames = p.category.map(cat => categoryTranslations[cat] || cat).join(', ');
+
+        const card = `
+          <a href="project-detail.html?id=${p.id}" class="group block relative overflow-hidden rounded-2xl aspect-[4/3] transition-all duration-500 hover:-translate-y-1 ${hasImage ? 'bg-background-secondary' : 'bg-text-primary p-8 flex flex-col justify-end'}">
+            ${hasImage ? `
+              <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-accent mb-2">${niceCategoryNames}</span>
+                <h3 class="text-2xl font-bold text-white">${p.title}</h3>
+              </div>
+            ` : `
+              <span class="text-xs font-bold uppercase tracking-wider text-accent mb-2">${niceCategoryNames}</span>
+              <h3 class="text-3xl font-light text-white mb-3">${p.title}</h3>
+              <p class="text-white/70 font-light text-sm mb-5 flex-grow">${p.description}</p>
+              <div class="text-accent text-xl flex justify-between items-center w-full">
+                <span class="text-xs font-medium text-white/40">${p.year}</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            `}
+          </a>
+        `;
+        grid.innerHTML += card;
+      });
+    }
+
+    function filterOverview(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-accent', 'text-white');
+        btn.classList.add('bg-background-secondary', 'text-text-primary/80');
+      });
+      
+      const activeBtn = document.getElementById('filter-' + category);
+      activeBtn.classList.add('bg-accent', 'text-white');
+      activeBtn.classList.remove('bg-background-secondary', 'text-text-primary/80');
+
+      renderProjects(category);
+    }
+
+    // Starten bij laden
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProjects();
+    });
+  </script>
+  <script>
+    // Script voor mobiel menu
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('nav-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+  </script>
 </body>
 </html>

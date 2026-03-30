@@ -6,6 +6,7 @@
   <title>Welkom - Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="shortcut icon" type="image/png" href="images/favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -30,13 +31,21 @@
 <body class="bg-background text-text-primary min-h-screen">
 
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
-    <a href="index.html" class="text-xl font-semibold text-text-primary">Portfolio<span class="text-accent">.</span></a>
-    <div class="flex items-center gap-8">
-      <a href="index.html"     class="text-sm font-medium text-accent">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Portfolio</a>
-      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
-      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+  <nav
+    class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+    <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
+  
+    <button id="menu-btn" class="md:hidden text-text-primary focus:outline-none">
+      <i class="fa-solid fa-bars text-2xl"></i>
+    </button>
+  
+    <div id="nav-menu"
+      class="hidden absolute top-full left-0 right-0 bg-white border-b border-border p-6 flex-col gap-6 shadow-xl md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:border-none md:p-0 md:shadow-none md:items-center">
+      <a href="index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium hover:text-accent transition-colors">Portfolio</a>
+      <a href="about.html" class="text-sm font-medium hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"
+        class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full text-center hover:bg-accent/90 transition-colors">Contact</a>
     </div>
   </nav>
 
@@ -129,12 +138,12 @@
         <!-- Project 1 -->
         <a href="project-detail.html" class="img-zoom group block relative overflow-hidden rounded-2xl bg-background-secondary shadow-lg hover:shadow-2xl transition-shadow duration-500 fade-up">
           <div class="aspect-[3/4] bg-gradient-to-br from-stone-200 to-stone-400 relative">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Berglandschap" class="w-full h-full object-cover" />
+            <img src="images/KVV_Rauw.png" alt="Berglandschap" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-text-primary via-text-primary/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300">
               <div class="absolute bottom-0 left-0 right-0 p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Fotografie</span>
-                <h3 class="text-xl font-semibold mb-2">Berglandschap Serie</h3>
-                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Een reeks landschapsfoto's uit de Alpen</p>
+                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Schoolproject</span>
+                <h3 class="text-xl font-semibold mb-2">KVV Rauw - Analyseontwerp</h3>
+                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Een analyseontwerp voor voetbalvereniging KVV Rauw.</p>
               </div>
             </div>
           </div>
@@ -142,12 +151,12 @@
         <!-- Project 2 -->
         <a href="project-detail.html" class="img-zoom group block relative overflow-hidden rounded-2xl bg-background-secondary shadow-lg hover:shadow-2xl transition-shadow duration-500 fade-up" style="transition-delay:0.15s">
           <div class="aspect-[3/4] relative">
-            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80" alt="Webdesign" class="w-full h-full object-cover" />
+            <img src="images/poutrel.png" alt="Webdesign" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-text-primary via-text-primary/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300">
               <div class="absolute bottom-0 left-0 right-0 p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Webdesign</span>
-                <h3 class="text-xl font-semibold mb-2">Brand Identity Redesign</h3>
-                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Complete visuele identiteit voor een startup</p>
+                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Schoolproject</span>
+                <h3 class="text-xl font-semibold mb-2">Poutrel</h3>
+                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Een volledig op maat gemaakte webapplicatie voor Poutrel.</p>
               </div>
             </div>
           </div>
@@ -155,12 +164,12 @@
         <!-- Project 3 -->
         <a href="project-detail.html" class="img-zoom group block relative overflow-hidden rounded-2xl bg-background-secondary shadow-lg hover:shadow-2xl transition-shadow duration-500 fade-up" style="transition-delay:0.3s">
           <div class="aspect-[3/4] relative">
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14431b9?w=600&q=80" alt="Programming" class="w-full h-full object-cover" />
+            <img src="images/20250201-DSC00419.jpg" alt="Malmedy" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-text-primary via-text-primary/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300">
               <div class="absolute bottom-0 left-0 right-0 p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Programming</span>
-                <h3 class="text-xl font-semibold mb-2">E-commerce Platform</h3>
-                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Full-stack webshop met custom CMS</p>
+                <span class="inline-block px-3 py-1 bg-accent text-white rounded-full text-xs font-medium mb-3">Photography</span>
+                <h3 class="text-xl font-semibold mb-2">Malmedy</h3>
+                <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Een dagje door het leven van een fotograaf in Malmedy.</p>
               </div>
             </div>
           </div>
@@ -201,5 +210,14 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    // Script voor mobiel menu
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('nav-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+  </script>
 </body>
 </html>

@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Detail – Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Project Detail — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="shortcut icon" type="image/png" href="images/favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,103 +22,267 @@
             border: 'rgba(50,50,50,0.1)',
           },
           fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          boxShadow: {
+            'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.05)',
+          }
         },
       },
     };
   </script>
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body class="bg-background text-text-primary">
 
-  <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
-    <a href="index.html" class="text-xl font-semibold text-text-primary">Portfolio<span class="text-accent">.</span></a>
-    <div class="flex items-center gap-8">
-      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium text-accent">Portfolio</a>
-      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
-      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary tracking-tight">
+
+  <nav
+    class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+    <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
+  
+    <button id="menu-btn" class="md:hidden text-text-primary focus:outline-none">
+      <i class="fa-solid fa-bars text-2xl"></i>
+    </button>
+  
+    <div id="nav-menu"
+      class="hidden absolute top-full left-0 right-0 bg-white border-b border-border p-6 flex-col gap-6 shadow-xl md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:border-none md:p-0 md:shadow-none md:items-center">
+      <a href="index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium hover:text-accent transition-colors">Portfolio</a>
+      <a href="about.html" class="text-sm font-medium hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"
+        class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full text-center hover:bg-accent/90 transition-colors">Contact</a>
     </div>
   </nav>
 
-  <div class="min-h-screen py-32 px-6">
-    <div class="container mx-auto max-w-6xl">
+  <main class="min-h-screen pt-32 pb-24 px-6">
+    <div class="container mx-auto max-w-5xl">
 
-      <!-- Back -->
-      <div class="mb-12 fade-up visible">
-        <a href="portfolio.html" class="inline-flex items-center gap-2 text-text-primary hover:text-accent transition-colors duration-300">
-          <i class="fa-solid fa-arrow-left"></i>
+      <div class="mb-12 animate-fade-up" style="animation-delay: 0.1s">
+        <a href="portfolio.html" class="group inline-flex items-center gap-2 text-text-primary/60 hover:text-text-primary font-medium transition-colors">
+          <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
           <span>Terug naar portfolio</span>
         </a>
       </div>
 
-      <!-- Project Header -->
-      <div class="mb-12 fade-up visible" style="transition-delay:0.1s">
-        <span id="proj-category" class="inline-block px-4 py-1.5 bg-accent text-white rounded-full text-sm font-medium mb-4"></span>
-        <h1 id="proj-title" class="text-5xl md:text-6xl font-light text-text-primary mb-4"></h1>
-        <p id="proj-description" class="text-xl text-text-primary/70 leading-relaxed"></p>
-        <div class="grid md:grid-cols-3 gap-8 py-8 border-t border-b border-border mt-8">
-          <div>
-            <h3 class="text-sm font-medium text-text-primary/60 mb-2">Jaar</h3>
-            <p id="proj-year" class="text-lg text-text-primary"></p>
-          </div>
-          <div>
-            <h3 class="text-sm font-medium text-text-primary/60 mb-2">Opdrachtgever</h3>
-            <p id="proj-client" class="text-lg text-text-primary"></p>
-          </div>
-          <div>
-            <h3 class="text-sm font-medium text-text-primary/60 mb-2">Tags</h3>
-            <div id="proj-tags" class="flex flex-wrap gap-2"></div>
-          </div>
+      <div class="grid lg:grid-cols-12 gap-8 mb-12 animate-fade-up" style="animation-delay: 0.2s">
+        <div class="lg:col-span-8">
+          <span id="p-category" class="inline-block px-3.5 py-1.5 bg-accent/10 text-accent rounded-lg text-xs font-bold uppercase tracking-wider mb-4"></span>
+          <h1 id="p-title" class="text-4xl md:text-5xl font-extrabold text-text-primary mb-4 leading-tight"></h1>
+          <p id="p-description" class="text-lg md:text-xl text-text-primary/70 font-light leading-relaxed"></p>
+        </div>
+
+        <div id="live-wrapper" class="hidden lg:col-span-4 flex items-center lg:justify-end">
+          <a id="p-live" href="#" target="_blank" class="w-full sm:w-auto px-7 py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-bold flex items-center justify-center gap-3 shadow-soft transition-all duration-300 hover:scale-[1.02] active:scale-95">
+            <span>Bekijk Live Website</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
         </div>
       </div>
 
-      <!-- Gallery -->
-      <div class="mb-12 fade-up visible" style="transition-delay:0.3s">
-        <h2 class="text-3xl font-light text-text-primary mb-8">Foto <span class="font-semibold">album</span></h2>
-        <div id="proj-gallery" class="grid md:grid-cols-2 gap-6"></div>
-      </div>
-
-      <!-- Lightbox -->
-      <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 items-center justify-center">
-        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-accent transition-colors">
-          <i class="fa-solid fa-xmark text-3xl"></i>
-        </button>
-        <button onclick="prevImage()" class="absolute left-6 text-white hover:text-accent transition-colors">
-          <i class="fa-solid fa-chevron-left text-5xl"></i>
-        </button>
-        <div class="max-w-5xl max-h-[90vh] px-20">
-          <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain" />
-          <p id="lightbox-counter" class="text-white text-center mt-4"></p>
+      <div class="grid md:grid-cols-3 gap-8 py-8 border-t border-b border-border mb-16 animate-fade-up" style="animation-delay: 0.3s">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-bold uppercase text-text-primary/40 tracking-widest flex items-center gap-2">
+            <i class="fa-regular fa-calendar text-accent"></i> Jaar
+          </span>
+          <p id="p-year" class="text-lg font-bold text-text-primary"></p>
         </div>
-        <button onclick="nextImage()" class="absolute right-6 text-white hover:text-accent transition-colors">
-          <i class="fa-solid fa-chevron-right text-5xl"></i>
-        </button>
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-bold uppercase text-text-primary/40 tracking-widest flex items-center gap-2">
+            <i class="fa-regular fa-circle-check text-accent"></i> Opdrachtgever
+          </span>
+          <p id="p-client" class="text-lg font-bold text-text-primary"></p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-bold uppercase text-text-primary/40 tracking-widest flex items-center gap-2">
+            <i class="fa-solid fa-cubes-stacked text-accent"></i> Tags
+          </span>
+          <div id="p-tags" class="flex flex-wrap gap-2 mt-1"></div>
+        </div>
       </div>
 
-      <!-- Details -->
-      <div class="mb-20 fade-up visible" style="transition-delay:0.5s">
-        <h2 class="text-3xl font-light text-text-primary mb-6">Over dit <span class="font-semibold">project</span></h2>
-        <p id="proj-details" class="text-lg text-text-primary/80 leading-relaxed max-w-3xl"></p>
+      <div id="details-wrapper" class="grid lg:grid-cols-12 gap-12 mb-16 animate-fade-up" style="animation-delay: 0.4s">
+        <div class="lg:col-span-4">
+          <h3 class="text-2xl font-bold text-text-primary flex items-center gap-3">
+            <span class="h-1.5 w-1.5 bg-accent rounded-full inline-block"></span>
+            Over dit project
+          </h3>
+        </div>
+        <div class="lg:col-span-8">
+          <p id="p-details" class="text-text-primary/80 leading-relaxed text-lg whitespace-pre-line"></p>
+        </div>
       </div>
 
-      <!-- Prev / Next navigation -->
-      <div class="flex items-center justify-between pt-12 border-t border-border fade-up visible" style="transition-delay:0.7s">
-        <div id="prev-link"></div>
-        <a href="portfolio.html" class="px-6 py-3 bg-background-secondary text-text-primary rounded-full hover:bg-accent hover:text-white transition-all duration-300 font-medium">
-          Alle projecten
+      <div id="gallery-wrapper" class="hidden mb-24 animate-fade-up" style="animation-delay: 0.5s">
+        <div class="flex items-center gap-4 mb-10">
+          <h3 class="text-2xl font-bold text-text-primary">Galerij</h3>
+          <span class="flex-grow h-[1px] bg-border"></span>
+        </div>
+        <div id="p-gallery" class="grid sm:grid-cols-2 gap-8"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center pt-10 border-t border-border gap-6 animate-fade-up" style="animation-delay: 0.6s">
+        <a id="nav-prev" href="#" class="group w-full sm:w-auto flex items-center justify-center sm:justify-start gap-3 text-text-primary/60 hover:text-text-primary font-bold hidden transition-colors">
+          <span class="p-3 bg-background-secondary rounded-full group-hover:bg-accent group-hover:text-white transition-all">
+            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+          </span>
+          Vorig project
         </a>
-        <div id="next-link"></div>
+
+        <div class="mx-auto order-last sm:order-none">
+          <a href="portfolio.html" class="px-6 py-2.5 bg-background-secondary text-text-primary/70 hover:text-text-primary font-semibold rounded-full text-sm border border-border hover:border-text-primary/30 transition-all flex items-center gap-2">
+            <i class="fa-solid fa-table-cells-large"></i> Alle projecten
+          </a>
+        </div>
+
+        <a id="nav-next" href="#" class="group w-full sm:w-auto flex items-center justify-center sm:justify-end gap-3 text-text-primary/60 hover:text-text-primary font-bold hidden transition-colors">
+          Volgend project
+          <span class="p-3 bg-background-secondary rounded-full group-hover:bg-accent group-hover:text-white transition-all">
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </a>
       </div>
 
     </div>
+  </main>
+
+  <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 items-center justify-center hidden">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-accent transition-colors z-50">
+      <i class="fa-solid fa-xmark text-4xl"></i>
+    </button>
+    <button onclick="prevImage()" class="absolute left-6 text-white hover:text-accent transition-colors z-50 p-4">
+      <i class="fa-solid fa-chevron-left text-4xl"></i>
+    </button>
+    
+    <div class="max-w-5xl max-h-[85vh] px-12 flex flex-col justify-center items-center">
+      <img id="lightbox-img" src="" alt="Popup" class="max-w-full max-h-[80vh] object-contain rounded-lg" />
+      <p id="lightbox-counter" class="text-white/70 text-sm mt-4 font-medium"></p>
+    </div>
+    
+    <button onclick="nextImage()" class="absolute right-6 text-white hover:text-accent transition-colors z-50 p-4">
+      <i class="fa-solid fa-chevron-right text-4xl"></i>
+    </button>
   </div>
 
-  <footer class="py-8 px-6 border-t border-border text-center text-text-primary/50 text-sm">
+  <footer class="py-10 border-t border-border text-center text-text-primary/50 text-sm">
     &copy; 2026 Design By Maarten - Alle rechten voorbehouden.
   </footer>
 
-  <script src="js/project-detail.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/projects.js"></script>
+  <script>
+    // Wereldwijde variabelen voor lightbox
+    let currentGallery = [];
+    let currentImgIndex = 0;
+
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const projectId = parseInt(params.get('id'));
+
+      const index = myProjects.findIndex(p => p.id === projectId);
+      if(index === -1) {
+        window.location.href = "portfolio.html";
+        return;
+      }
+      const project = myProjects[index];
+
+      document.getElementById('p-title').textContent = project.title;
+      document.getElementById('p-category').textContent = project.category;
+      document.getElementById('p-description').textContent = project.description;
+      document.getElementById('p-year').textContent = project.year;
+      document.getElementById('p-client').textContent = project.client;
+      
+      // =======================================
+      // LOGICA VOOR DETAILS VERBERGEN INDIEN LEEG
+      // =======================================
+      const detailsWrapper = document.getElementById('details-wrapper');
+      if(project.details && project.details.trim() !== "") {
+        document.getElementById('p-details').textContent = project.details;
+      } else {
+        detailsWrapper.classList.add('hidden'); // Verbergt de hele "Over dit project" container
+      }
+
+      const tagsBox = document.getElementById('p-tags');
+      project.tags.forEach(t => { 
+        tagsBox.innerHTML += `<span class="px-3 py-1.5 bg-background-secondary text-text-primary text-xs font-semibold rounded-lg border border-border">${t}</span>`; 
+      });
+
+      if(project.liveUrl && project.liveUrl.trim() !== "") {
+        document.getElementById('p-live').href = project.liveUrl;
+        document.getElementById('live-wrapper').classList.remove('hidden');
+      }
+
+      // Fotoalbum vullen & opslaan voor lightbox
+      if(project.gallery && project.gallery.length > 0) {
+        currentGallery = project.gallery; // Zet de fotos klaar voor popup
+        const gal = document.getElementById('p-gallery');
+
+        project.gallery.forEach((img, idx) => {
+          gal.innerHTML += `
+            <div onclick="openLightbox(${idx})" class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-background-secondary cursor-pointer transition-all duration-500 hover:-translate-y-1">
+              <img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${project.title}">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-6">
+                <i class="fa-solid fa-expand text-white text-xl"></i>
+              </div>
+            </div>`;
+        });
+        document.getElementById('gallery-wrapper').classList.remove('hidden');
+      }
+
+      // Prev / Next Project knoppen
+      const prevBtn = document.getElementById('nav-prev');
+      const nextBtn = document.getElementById('nav-next');
+
+      if(index > 0) {
+        prevBtn.href = `project-detail.html?id=${myProjects[index - 1].id}`;
+        prevBtn.classList.remove('hidden');
+      }
+      if(index < myProjects.length - 1) {
+        nextBtn.href = `project-detail.html?id=${myProjects[index + 1].id}`;
+        nextBtn.classList.remove('hidden');
+      }
+    })();
+
+    // LIGHTBOX LOGICA
+    function openLightbox(index) {
+      currentImgIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.getElementById('lightbox').classList.add('flex');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox').classList.remove('flex');
+    }
+
+    function nextImage() {
+      currentImgIndex = (currentImgIndex + 1) % currentGallery.length;
+      updateLightbox();
+    }
+
+    function prevImage() {
+      currentImgIndex = (currentImgIndex - 1 + currentGallery.length) % currentGallery.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      document.getElementById('lightbox-img').src = currentGallery[currentImgIndex];
+      document.getElementById('lightbox-counter').textContent = `Foto ${currentImgIndex + 1} van de ${currentGallery.length}`;
+    }
+  </script>
+  <script>
+    // Script voor mobiel menu
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('nav-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+  </script>
 </body>
 </html>

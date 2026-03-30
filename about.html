@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" type="image/png" href="images/favicon.png">
   <script>
     tailwind.config = {
       theme: {
@@ -29,13 +30,21 @@
 <body class="bg-background text-text-primary">
 
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
-    <a href="index.html" class="text-xl font-semibold text-text-primary">Portfolio<span class="text-accent">.</span></a>
-    <div class="flex items-center gap-8">
-      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Portfolio</a>
-      <a href="about.html"     class="text-sm font-medium text-accent">Over Mij</a>
-      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+  <nav
+    class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+    <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
+  
+    <button id="menu-btn" class="md:hidden text-text-primary focus:outline-none">
+      <i class="fa-solid fa-bars text-2xl"></i>
+    </button>
+  
+    <div id="nav-menu"
+      class="hidden absolute top-full left-0 right-0 bg-white border-b border-border p-6 flex-col gap-6 shadow-xl md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:border-none md:p-0 md:shadow-none md:items-center">
+      <a href="index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium hover:text-accent transition-colors">Portfolio</a>
+      <a href="about.html" class="text-sm font-medium hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"
+        class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full text-center hover:bg-accent/90 transition-colors">Contact</a>
     </div>
   </nav>
 
@@ -256,5 +265,14 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    // Script voor mobiel menu
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('nav-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+  </script>
 </body>
 </html>
