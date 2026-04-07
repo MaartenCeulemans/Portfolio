@@ -42,21 +42,13 @@
 </head>
 <body class="bg-background text-text-primary tracking-tight">
 
-  <nav
-    class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
+  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
     <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
-  
-    <button id="menu-btn" class="md:hidden text-text-primary focus:outline-none">
-      <i class="fa-solid fa-bars text-2xl"></i>
-    </button>
-  
-    <div id="nav-menu"
-      class="hidden absolute top-full left-0 right-0 bg-white border-b border-border p-6 flex-col gap-6 shadow-xl md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:border-none md:p-0 md:shadow-none md:items-center">
-      <a href="index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium hover:text-accent transition-colors">Portfolio</a>
-      <a href="about.html" class="text-sm font-medium hover:text-accent transition-colors">Over Mij</a>
-      <a href="contact.html"
-        class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full text-center hover:bg-accent/90 transition-colors">Contact</a>
+    <div class="flex items-center gap-8">
+      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
+      <a href="portfolio.html" class="text-sm font-medium text-accent">Portfolio</a>
+      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
+      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
     </div>
   </nav>
 
@@ -190,8 +182,19 @@
       }
       const project = myProjects[index];
 
+      // Vertalingen voor categorieën
+      const categoryTranslations = {
+        'photography': 'Fotografie',
+        'webdesign': 'Webdesign',
+        'school': 'Schoolproject',
+        'personal': 'Persoonlijk Project'
+      };
+
+      // Maak er een mooie kommagestuurde tekst van (bijv. "Webdesign, Schoolproject")
+      const niceCategoryNames = project.category.map(cat => categoryTranslations[cat] || cat).join(', ');
+
       document.getElementById('p-title').textContent = project.title;
-      document.getElementById('p-category').textContent = project.category;
+      document.getElementById('p-category').textContent = niceCategoryNames; // Toon de nette namen
       document.getElementById('p-description').textContent = project.description;
       document.getElementById('p-year').textContent = project.year;
       document.getElementById('p-client').textContent = project.client;
@@ -216,19 +219,46 @@
         document.getElementById('live-wrapper').classList.remove('hidden');
       }
 
-      // Fotoalbum vullen & opslaan voor lightbox
+      // =======================================
+      // SLIMME GALERIJ: AFBEELDINGEN & PDF'S
+      // =======================================
       if(project.gallery && project.gallery.length > 0) {
-        currentGallery = project.gallery; // Zet de fotos klaar voor popup
+        // 1. Maak de currentGallery EERST, met alleen afbeeldingen
+        currentGallery = project.gallery.filter(file => !file.toLowerCase().endsWith('.pdf'));
+
         const gal = document.getElementById('p-gallery');
 
-        project.gallery.forEach((img, idx) => {
-          gal.innerHTML += `
-            <div onclick="openLightbox(${idx})" class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-background-secondary cursor-pointer transition-all duration-500 hover:-translate-y-1">
-              <img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${project.title}">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-6">
-                <i class="fa-solid fa-expand text-white text-xl"></i>
-              </div>
-            </div>`;
+        // 2. Loop door de ORIGINELE gallery om alles te renderen
+        project.gallery.forEach((file) => {
+          const isPdf = file.toLowerCase().endsWith('.pdf');
+          
+          if (isPdf) {
+            // Render een PDF-downloadknop
+            const fileName = file.split('/').pop(); // Haal de bestandsnaam uit het pad
+            gal.innerHTML += `
+              <div class="flex items-center gap-4 p-5 rounded-xl bg-background-secondary border border-border">
+                <i class="fa-solid fa-file-pdf text-3xl text-red-500"></i>
+                <div class="flex-grow">
+                  <p class="font-semibold text-text-primary text-sm">${fileName}</p>
+                  <p class="text-xs text-text-primary/60">PDF Document</p>
+                </div>
+                <a href="${file}" target="_blank" class="p-3 bg-white/50 rounded-full hover:bg-accent hover:text-white transition-colors">
+                  <i class="fa-solid fa-download"></i>
+                </a>
+              </div>`;
+          } else {
+            // Render een afbeelding met lightbox-functionaliteit
+            // VIND DE CORRECTE INDEX in de gefilterde currentGallery
+            const imgIndex = currentGallery.indexOf(file);
+
+            gal.innerHTML += `
+              <div onclick="openLightbox(${imgIndex})" class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-background-secondary cursor-pointer transition-all duration-500 hover:-translate-y-1">
+                <img src="${file}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${project.title}">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-6">
+                  <i class="fa-solid fa-expand text-white text-xl"></i>
+                </div>
+              </div>`;
+          }
         });
         document.getElementById('gallery-wrapper').classList.remove('hidden');
       }
@@ -247,7 +277,9 @@
       }
     })();
 
-    // LIGHTBOX LOGICA
+    // =======================================
+    // LIGHTBOX LOGICA (Ongewijzigd)
+    // =======================================
     function openLightbox(index) {
       currentImgIndex = index;
       updateLightbox();
@@ -274,15 +306,6 @@
       document.getElementById('lightbox-img').src = currentGallery[currentImgIndex];
       document.getElementById('lightbox-counter').textContent = `Foto ${currentImgIndex + 1} van de ${currentGallery.length}`;
     }
-  </script>
-  <script>
-    // Script voor mobiel menu
-    const btn = document.getElementById('menu-btn');
-    const menu = document.getElementById('nav-menu');
-    btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-      menu.classList.toggle('flex');
-    });
   </script>
 </body>
 </html>
