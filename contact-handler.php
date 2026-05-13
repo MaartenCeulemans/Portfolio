@@ -16,11 +16,12 @@ $van_domein = 'info@designbymaarten.com';      // ← een adres op jouw domein, 
 // Invoer ophalen en opschonen
 $naam      = htmlspecialchars(strip_tags(trim($_POST['name']    ?? '')));
 $email     = htmlspecialchars(strip_tags(trim($_POST['email']   ?? '')));
+$dienst    = htmlspecialchars(strip_tags(trim($_POST['service'] ?? '')));
 $onderwerp = htmlspecialchars(strip_tags(trim($_POST['subject'] ?? '')));
 $bericht   = htmlspecialchars(strip_tags(trim($_POST['message'] ?? '')));
 
 // Validatie
-if (!$naam || !$email || !$onderwerp || !$bericht) {
+if (!$naam || !$email || !$dienst || !$onderwerp || !$bericht) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'Vul alle velden in.']);
     exit;
@@ -104,6 +105,19 @@ $html = '<!DOCTYPE html>
                     <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9f9f9;border-radius:8px;border-left:4px solid #ffae00;">
                       <tr>
                         <td style="padding:16px 20px;">
+                          <p style="margin:0 0 4px 0;font-size:11px;color:#999999;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">Dienst</p>
+                          <p style="margin:0;font-size:16px;color:#323232;font-weight:600;">' . $dienst . '</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding-bottom:16px;">
+                    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9f9f9;border-radius:8px;border-left:4px solid #ffae00;">
+                      <tr>
+                        <td style="padding:16px 20px;">
                           <p style="margin:0 0 4px 0;font-size:11px;color:#999999;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">Onderwerp</p>
                           <p style="margin:0;font-size:16px;color:#323232;font-weight:600;">' . $onderwerp . '</p>
                         </td>
@@ -162,6 +176,7 @@ $plaintext  = "Nieuw bericht via je portfoliowebsite ($datum)\n";
 $plaintext .= str_repeat('=', 40) . "\n\n";
 $plaintext .= "Naam:      $naam\n";
 $plaintext .= "E-mail:    $email\n";
+$plaintext .= "Dienst:    $dienst\n";
 $plaintext .= "Onderwerp: $onderwerp\n\n";
 $plaintext .= "Bericht:\n$bericht\n";
 
@@ -184,7 +199,7 @@ $body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
 $body .= $html . "\r\n";
 $body .= "--$boundary--";
 
-$onderwerp_mail = 'Portfolioformulier: ' . $onderwerp;
+$onderwerp_mail = 'Nieuwe aanvraag (' . $dienst . '): ' . $onderwerp;
 
 // Versturen
 if (mail($naar_email, $onderwerp_mail, $body, $headers)) {

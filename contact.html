@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact – Portfolio</title>
+  <meta name="description" content="Start je fotografie- of webdesignproject bij Design By Maarten. Vertel kort wat je nodig hebt en ontvang snel een persoonlijk antwoord." />
+  <title>Project starten | Design By Maarten</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="shortcut icon" type="image/png" href="images/favicon.png">
@@ -27,15 +28,29 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-background text-text-primary">
-
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
-    <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
-    <div class="flex items-center gap-8">
-      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Portfolio</a>
-      <a href="about.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Over Mij</a>
-      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+  <nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border" aria-label="Hoofdnavigatie">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Design By Maarten home">
+          <img src="images/designbymaarten.png" alt="Design By Maarten" class="h-11 w-auto max-w-[210px]" width="250" height="56" />
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="about.html" class="nav-link">Over mij</a>
+          <a href="contact.html" class="nav-cta active">Project starten</a>
+        </div>
+        <button class="mobile-menu-toggle md:hidden" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu openen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="portfolio.html" class="mobile-link">Portfolio</a>
+      <a href="about.html" class="mobile-link">Over mij</a>
+      <a href="contact.html" class="mobile-link mobile-cta active">Project starten</a>
     </div>
   </nav>
 
@@ -44,8 +59,9 @@
 
       <!-- Header -->
       <div class="mb-16 text-center fade-up visible">
-        <h1 class="text-5xl md:text-6xl font-light text-text-primary mb-6">Neem <span class="font-semibold">contact</span> op</h1>
-        <p class="text-xl text-text-primary/70 max-w-2xl mx-auto">Heb je een project in gedachten? Laten we samen iets moois creëren.</p>
+        <span class="eyebrow">Project starten</span>
+        <h1 class="mt-4 text-5xl md:text-6xl font-light text-text-primary mb-6">Vertel me wat je wil <span class="font-semibold">laten groeien</span></h1>
+        <p class="text-xl text-text-primary/70 max-w-2xl mx-auto">Kies fotografie, webdesign of allebei. Ik reageer snel met een concreet voorstel voor jouw doel, timing en budget.</p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-16">
@@ -62,15 +78,24 @@
               <input type="email" id="email" name="email" required placeholder="jouw@email.com" class="input-field" />
             </div>
             <div>
+              <label for="service" class="block text-text-primary mb-2 font-medium">Waarmee kan ik helpen?</label>
+              <select id="service" name="service" required class="input-field">
+                <option value="" disabled selected>Kies een dienst</option>
+                <option value="Fotografie">Fotografie</option>
+                <option value="Webdesign">Webdesign</option>
+                <option value="Fotografie & Webdesign">Fotografie & Webdesign</option>
+              </select>
+            </div>
+            <div>
               <label for="subject" class="block text-text-primary mb-2 font-medium">Onderwerp</label>
-              <input type="text" id="subject" name="subject" required placeholder="Waar gaat het over?" class="input-field" />
+              <input type="text" id="subject" name="subject" required placeholder="Bijv. nieuwe website, eventfotografie..." class="input-field" />
             </div>
             <div>
               <label for="message" class="block text-text-primary mb-2 font-medium">Bericht</label>
               <textarea id="message" name="message" required rows="6" placeholder="Vertel me over je project..." class="input-field resize-none"></textarea>
             </div>
-            <button type="submit" id="submit-btn" class="w-full flex items-center justify-center gap-3 px-8 py-5 rounded-lg font-medium bg-accent text-white hover:bg-accent/90 shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300">
-              <span id="btn-text">Verstuur</span>
+            <button type="submit" id="submit-btn" class="w-full flex items-center justify-center gap-3 px-8 py-5 rounded-full font-semibold bg-accent text-white hover:bg-accent/90 shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300">
+              <span id="btn-text">Verstuur aanvraag</span>
               <i id="btn-icon" class="fa-solid fa-paper-plane"></i>
             </button>
           </form>
@@ -130,8 +155,8 @@
 
           <!-- Info box -->
           <div class="p-8 bg-background-secondary rounded-2xl">
-            <h3 class="font-medium text-text-primary mb-3">Reactietijd</h3>
-            <p class="text-text-primary/70 leading-relaxed">Ik probeer binnen 24 uur te reageren op alle berichten. Voor dringende zaken kun je me het beste via telefoon bereiken.</p>
+            <h3 class="font-medium text-text-primary mb-3">Wat gebeurt er na je aanvraag?</h3>
+            <p class="text-text-primary/70 leading-relaxed">Binnen 24 uur ontvang je een reactie met gerichte vragen of een voorstel voor een korte kennismaking. Zo houden we de volgende stap laagdrempelig en concreet.</p>
           </div>
 
         </div>
