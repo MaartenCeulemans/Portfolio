@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Over mij - Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="Maak kennis met Maarten Ceulemans: fotograaf, webdesigner en informaticastudent achter Design By Maarten." />
+  <title>Over mij | Design By Maarten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="shortcut icon" type="image/png" href="images/favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -17,10 +20,9 @@
             'background-secondary': '#ededed',
             'text-primary': '#323232',
             accent: '#ffae00',
-            'accent-foreground': '#ffffff',
             border: 'rgba(50,50,50,0.1)',
           },
-          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
         },
       },
     };
@@ -28,231 +30,121 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-background text-text-primary">
-
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
-    <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
-    <div class="flex items-center gap-8">
-      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Portfolio</a>
-      <a href="about.html"     class="text-sm font-medium text-accent">Over Mij</a>
-      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+  <nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border" aria-label="Hoofdnavigatie">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Design By Maarten home">
+          <img src="images/designbymaarten.png" alt="Design By Maarten" class="h-11 w-auto max-w-[210px]" width="250" height="56" />
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="about.html" class="nav-link active">Over mij</a>
+          <a href="contact.html" class="nav-cta">Project starten</a>
+        </div>
+        <button class="mobile-menu-toggle md:hidden" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu openen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="portfolio.html" class="mobile-link">Portfolio</a>
+      <a href="about.html" class="mobile-link active">Over mij</a>
+      <a href="contact.html" class="mobile-link mobile-cta">Project starten</a>
     </div>
   </nav>
 
-  <div class="min-h-screen py-32 px-6">
-    <div class="container mx-auto max-w-6xl space-y-32">
-
-      <!-- ═══ HERO ═══ -->
-      <section class="fade-up visible">
-        <div class="grid md:grid-cols-2 gap-16 items-center">
-
-          <div class="space-y-7">
-            <h1 class="text-5xl md:text-6xl font-light text-text-primary leading-tight">
-              Ik ben <span class="font-semibold">Maarten</span>
-            </h1>
-            <div class="space-y-4 text-lg text-text-primary/70 leading-relaxed">
-              <p>Sportieve informatica student uit Wechelderzande met een scherp oog voor fotografie en een echte passie voor technologie. Ik combineer creatief denken met technische nieuwsgierigheid, of het nu gaat over het schrijven van schone code, het vangen van het perfecte licht, of het bijhouden van een nieuw looprecord.</p>
-              <p>Naast mijn studies werk ik als studentenjob bij een traiteurdienst, wat me heeft geleerd om te presteren onder druk, klantgericht te denken en soepel samen te werken in een team.</p>
-              <p>Op dit portfolio vind je een selectie van mijn projecten, mijn parcours en wie ik ben buiten de schoolbanken. Kijk gerust rond, en neem contact op als je wil samenwerken!</p>
-            </div>
-            <div class="grid grid-cols-3 gap-4 pt-2">
-              <div class="text-center p-4 rounded-2xl bg-background-secondary">
-                <div class="text-xl font-bold text-accent">ICT</div>
-                <div class="text-xs text-text-primary/60 mt-1 font-medium">Richting</div>
-              </div>
-              <div class="text-center p-4 rounded-2xl bg-background-secondary">
-                <div class="text-xl font-bold text-accent">5+</div>
-                <div class="text-xs text-text-primary/60 mt-1 font-medium">Sporten</div>
-              </div>
-              <div class="text-center p-4 rounded-2xl bg-background-secondary">
-                <div class="text-xl font-bold text-accent">📍</div>
-                <div class="text-xs text-text-primary/60 mt-1 font-medium">Wechelderzande, BE</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex justify-center md:justify-end items-center">
-            <div class="profile-photo-wrapper">
-              <img src="./images/20250201-DSC00419.jpg" alt="Foto van Maarten" />
-              <div class="photo-badge">
-                <span class="dot"></span>
-                Beschikbaar voor projecten
-              </div>
-            </div>
-          </div>
-
+  <main class="about-page pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+    <section class="about-hero mx-auto max-w-7xl fade-up visible">
+      <div class="about-hero-copy">
+        <span class="eyebrow">Over Design By Maarten</span>
+        <h1 class="font-display">Creatieve blik, technische basis en een nuchtere aanpak.</h1>
+        <p>Ik ben Maarten Ceulemans: informaticastudent, fotograaf en webdesigner. Ik combineer gevoel voor beeld met structuur in code, zodat merken niet alleen mooi ogen maar ook duidelijk communiceren.</p>
+        <div class="about-hero-actions">
+          <a href="portfolio.html" class="btn-primary">Bekijk mijn werk <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf" class="btn-secondary">Download CV <i class="fa-solid fa-download"></i></a>
         </div>
-      </section>
+      </div>
+      <div class="about-portrait-card">
+        <img src="images/20250201-DSC00419.jpg" alt="Maarten Ceulemans" width="720" height="900" />
+        <div class="about-portrait-label"><span></span>Beschikbaar voor fotografie & webdesign</div>
+      </div>
+    </section>
 
-      <!-- ═══ WAAROM INFORMATICA ═══ -->
-      <section class="fade-up visible">
-        <div class="grid md:grid-cols-2 gap-16 items-center">
+    <section class="about-proof mx-auto max-w-7xl fade-up">
+      <article><strong>Fotografie</strong><span>Reportages, portretten en content met oog voor sfeer.</span></article>
+      <article><strong>Webdesign</strong><span>Responsive websites met duidelijke structuur en CTA’s.</span></article>
+      <article><strong>Techniek</strong><span>HTML, CSS, JavaScript, PHP, Laravel en WordPress.</span></article>
+    </section>
 
-          <div class="space-y-5 order-1 md:order-2">
-            <h2 class="text-4xl font-light text-text-primary">Waarom <span class="font-semibold">Toegepaste Informatica?</span></h2>
-            <div class="space-y-4 text-text-primary/72 leading-relaxed">
-              <p>Van jongs af aan was ik gefascineerd door hoe dingen werken. Die nieuwsgierigheid leidde me vanzelf naar informatica.</p>
-              <p>De richting <strong class="text-text-primary">Toegepaste Informatica</strong> trok me aan omdat ze het beste van twee werelden combineert: computers en programmeren. Ik wil begrijpen hoe een systeem van component tot applicatie samenhangt.</p>
-              <p>Wat me elke dag motiveert, is dat de sector nooit stilstaat. Er valt altijd iets nieuws te leren, iets te bouwen of een probleem slimmer op te lossen. Dat houdt me scherp, en enthousiast.</p>
-            </div>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1.5 bg-accent/10 text-text-primary rounded-full text-sm font-medium border border-accent/20">Programmeren</span>
-              <span class="px-3 py-1.5 bg-accent/10 text-text-primary rounded-full text-sm font-medium border border-accent/20">Webdevelopment</span>
-            </div>
-          </div>
+    <section class="about-split mx-auto max-w-7xl fade-up">
+      <div>
+        <span class="eyebrow">Mijn manier van werken</span>
+        <h2 class="font-display">Eerst begrijpen, dan maken.</h2>
+      </div>
+      <div class="about-method-grid">
+        <article>
+          <span>01</span>
+          <h3>Heldere vraag</h3>
+          <p>Ik start bij je doel: meer aanvragen, betere uitstraling, sterke beelden of een combinatie daarvan.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Sterke basis</h3>
+          <p>Daarna vertaal ik dat naar een rustige structuur, visuele richting en concrete deliverables.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Afwerking</h3>
+          <p>Ik let op details: compositie, responsive gedrag, snelheid, leesbaarheid en consistentie.</p>
+        </article>
+      </div>
+    </section>
 
+    <section class="about-timeline mx-auto max-w-7xl fade-up">
+      <div class="detail-section-head">
+        <div>
+          <span class="eyebrow">Achtergrond</span>
+          <h2 class="font-display">Van studie naar creatieve projecten.</h2>
         </div>
-      </section>
+        <p>Mijn traject groeit op het kruispunt van technologie, fotografie en klantgericht werken.</p>
+      </div>
+      <div class="timeline-modern">
+        <article><span>Nu</span><h3>Design By Maarten</h3><p>Portfolio en diensten verder uitbouwen voor fotografie- en webdesignklanten.</p></article>
+        <article><span>2025 — 2026</span><h3>Webprojecten & cases</h3><p>Websites, schoolprojecten en persoonlijke opdrachten met focus op UX en structuur.</p></article>
+        <article><span>Doorlopend</span><h3>Fotografie</h3><p>Beelden maken, selecteren en nabewerken voor natuur, events en merkcontent.</p></article>
+        <article><span>Opleiding</span><h3>Informatica</h3><p>Een technische basis die helpt om ideeën correct, schaalbaar en netjes uit te werken.</p></article>
+      </div>
+    </section>
 
-      <!-- ═══ TIJDLIJN ═══ -->
-      <section class="fade-up visible">
-        <h2 class="text-4xl font-light text-text-primary mb-14">Studie &amp; <span class="font-semibold">Ervaring</span></h2>
-        <div class="relative">
-          <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-background-secondary md:-translate-x-1/2"></div>
-          <div class="space-y-12">
-            <div class="relative flex md:flex-row flex-col md:gap-16 gap-4 items-center">
-              <div class="md:w-1/2 md:text-right md:pr-8 text-left w-full pl-8 md:pl-0">
-                <span class="text-accent font-medium text-sm">2024 - 2027</span>
-                <h3 class="text-2xl font-medium text-text-primary mt-2">Thomas More - Campus Geel</h3>
-                <p class="text-text-primary/70 font-medium mt-1">Hogeschool</p>
-                <p class="text-text-primary/55 mt-3 leading-relaxed text-sm">Toegepaste Informatica</p>
-              </div>
-              <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md"></div>
-              <div class="hidden md:block md:w-1/2"></div>
-            </div>
-            <div class="relative flex md:flex-row-reverse flex-col md:gap-16 gap-4 items-center">
-              <div class="md:w-1/2 md:text-left md:pl-8 text-left w-full pl-8 md:pl-0">
-                <span class="text-accent font-medium text-sm">2025 – Heden</span>
-                <h3 class="text-2xl font-medium text-text-primary mt-2">De Bourgondiër - Herentals</h3>
-                <p class="text-text-primary/70 font-medium mt-1">Traiteurmedewerker</p>
-                <p class="text-text-primary/55 mt-3 leading-relaxed text-sm">Gerechten voorbereiden, presenteren en serveren</p>
-              </div>
-              <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md"></div>
-              <div class="hidden md:block md:w-1/2"></div>
-            </div>
-            <div class="relative flex md:flex-row flex-col md:gap-16 gap-4 items-center">
-              <div class="md:w-1/2 md:text-right md:pr-8 text-left w-full pl-8 md:pl-0">
-                <span class="text-accent font-medium text-sm">Zomer 2025</span>
-                <h3 class="text-2xl font-medium text-text-primary mt-2">The Concept Group - Turnhout</h3>
-                <p class="text-text-primary/70 font-medium mt-1">Helpdeskmedewerker</p>
-                <p class="text-text-primary/55 mt-3 leading-relaxed text-sm">Algemene problemen oplossen</p>
-              </div>
-              <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md"></div>
-              <div class="hidden md:block md:w-1/2"></div>
-            </div>
-            <div class="relative flex md:flex-row-reverse flex-col md:gap-16 gap-4 items-center">
-              <div class="md:w-1/2 md:text-left md:pl-8 text-left w-full pl-8 md:pl-0">
-                <span class="text-accent font-medium text-sm">Zomer 2024 – Heden</span>
-                <h3 class="text-2xl font-medium text-text-primary mt-2">Workaholix</h3>
-                <p class="text-text-primary/70 font-medium mt-1">Beveiligingsmedewerker</p>
-                <p class="text-text-primary/55 mt-3 leading-relaxed text-sm">Verantwoordelijk voor toezicht en veiligheid binnen toegewezen zones.</p>
-              </div>
-              <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md"></div>
-              <div class="hidden md:block md:w-1/2"></div>
-            </div>
-            <div class="relative flex md:flex-row flex-col md:gap-16 gap-4 items-center">
-              <div class="md:w-1/2 md:text-right md:pr-8 text-left w-full pl-8 md:pl-0">
-                <span class="text-accent font-medium text-sm">2022 - 2023</span>
-                <h3 class="text-2xl font-medium text-text-primary mt-2">Carrefour Market - Wechelderzande</h3>
-                <p class="text-text-primary/70 font-medium mt-1">Kassamedewerker</p>
-                <p class="text-text-primary/55 mt-3 leading-relaxed text-sm">Kassaverwerking & klantvriendelijke service</p>
-              </div>
-              <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md"></div>
-              <div class="hidden md:block md:w-1/2"></div>
-            </div>
-            <div class="relative flex md:flex-row-reverse flex-col md:gap-16 gap-4 items-center">
-              <div class="md:w-1/2 md:text-left md:pl-8 text-left w-full pl-8 md:pl-0">
-                <span class="text-accent font-medium text-sm">2018 - 2024</span>
-                <h3 class="text-2xl font-medium text-text-primary mt-2">Immaculata Secundair - Oostmalle</h3>
-                <p class="text-text-primary/70 font-medium mt-1">Middelbare School</p>
-                <p class="text-text-primary/55 mt-3 leading-relaxed text-sm">Toegepaste Informatica</p>
-              </div>
-              <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md"></div>
-              <div class="hidden md:block md:w-1/2"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <section class="about-interests mx-auto max-w-7xl fade-up">
+      <div>
+        <span class="eyebrow">Ook buiten het scherm</span>
+        <h2 class="font-display">Energie uit sport, natuur en side projects.</h2>
+      </div>
+      <div class="interest-cloud">
+        <span><i class="fa-solid fa-camera"></i> Fotografie</span>
+        <span><i class="fa-solid fa-person-running"></i> Hardlopen</span>
+        <span><i class="fa-solid fa-bicycle"></i> Fietsen</span>
+        <span><i class="fa-solid fa-table-tennis-paddle-ball"></i> Tafeltennis</span>
+        <span><i class="fa-solid fa-mountain"></i> Bergwandelen</span>
+        <span><i class="fa-solid fa-code"></i> Side projects</span>
+      </div>
+    </section>
 
-      <!-- ═══ HOBBY'S ═══ -->
-      <section class="fade-up visible">
-        <div class="mb-10">
-          <h2 class="text-4xl font-light text-text-primary mb-3">Hobby's &amp; <span class="font-semibold">Interesses</span></h2>
-          <p class="text-text-primary/60 max-w-2xl">Wat me onderscheidt is de mix van sport, creativiteit en technologie. Buiten de schooluren ben ik alles behalve stilzittend.</p>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div class="hobby-card"><i class="fa-solid fa-camera"></i><span class="label">Fotografie</span><span class="sublabel">Landschap &amp; portret</span></div>
-          <div class="hobby-card"><i class="fa-solid fa-table-tennis-paddle-ball"></i><span class="label">Tennis &amp; tafeltennis</span><span class="sublabel">Competitief gespeeld</span></div>
-          <div class="hobby-card"><i class="fa-solid fa-bicycle"></i><span class="label">Fietsen</span><span class="sublabel">Lange ritten, Kempen</span></div>
-          <div class="hobby-card"><i class="fa-solid fa-person-running"></i><span class="label">Hardlopen</span><span class="sublabel">5 km &amp; interval</span></div>
-          <div class="hobby-card"><i class="fa-solid fa-dumbbell"></i><span class="label">Fitness</span><span class="sublabel">Krachttraining</span></div>
-          <div class="hobby-card"><i class="fa-solid fa-mountain"></i><span class="label">Bergwandelen</span><span class="sublabel">Ardennen</span></div>
-          <div class="hobby-card"><i class="fa-solid fa-umbrella-beach"></i><span class="label">Strand &amp; zonsondergang</span><span class="sublabel">Wandelingen tijdens het Golden Hour</span></div>
-          <div class="hobby-card"><i class="fa-solid fa-code"></i><span class="label">Side projects</span><span class="sublabel">Web &amp; kleine tools</span></div>
-        </div>
-      </section>
+    <section class="about-cta mx-auto max-w-7xl fade-up">
+      <div>
+        <span class="eyebrow">Samenwerken?</span>
+        <h2 class="font-display">Zoek je iemand die zowel beeld als web begrijpt?</h2>
+        <p>Vertel kort wat je nodig hebt. Ik denk graag mee over een haalbare aanpak voor jouw project.</p>
+      </div>
+      <a href="contact.html" class="btn-primary">Project starten <i class="fa-solid fa-arrow-right"></i></a>
+    </section>
+  </main>
 
-      <!-- ═══ DROMEN & AMBITIES ═══ -->
-      <section class="fade-up visible">
-        <div class="mb-10">
-          <h2 class="text-4xl font-light text-text-primary mb-3">Dromen &amp; <span class="font-semibold">Ambities</span></h2>
-          <p class="text-text-primary/60 max-w-2xl">Waar wil ik naartoe? Een combinatie van technologie, creativiteit en reizen, het liefst allemaal tegelijk.</p>
-        </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="dream-card">
-            <div class="dream-icon"><i class="fa-solid fa-briefcase"></i></div>
-            <h3 class="text-lg font-semibold text-text-primary mb-2">Full-stack developer worden</h3>
-            <p class="text-text-primary/65 text-sm leading-relaxed">Na mijn studies wil ik aan de slag als developer, het liefst in een omgeving waar creativiteit en technologie elkaar versterken. Van concept tot deployment, ik wil het hele plaatje beheersen.</p>
-          </div>
-          <div class="dream-card">
-            <div class="dream-icon"><i class="fa-solid fa-camera-retro"></i></div>
-            <h3 class="text-lg font-semibold text-text-primary mb-2">Fotografie professionaliseren</h3>
-            <p class="text-text-primary/65 text-sm leading-relaxed">Fotografie is vandaag een passie, morgen misschien ook een bijverdienste. Landschaps- en evenementfotografie combineren met mijn technische achtergrond voelt als een logische volgende stap.</p>
-          </div>
-          <div class="dream-card">
-            <div class="dream-icon"><i class="fa-solid fa-people-group"></i></div>
-            <h3 class="text-lg font-semibold text-text-primary mb-2">Eigen project lanceren</h3>
-            <p class="text-text-primary/65 text-sm leading-relaxed">Op termijn wil ik een eigen product of dienst op de markt brengen, iets dat echt waarde creëert. Het idee leeft al, de skills zijn in opbouw. Het is een kwestie van tijd.</p>
-          </div>
-          <div class="dream-card">
-            <div class="dream-icon"><i class="fa-solid fa-trophy"></i></div>
-            <h3 class="text-lg font-semibold text-text-primary mb-2">Sportieve uitdagingen</h3>
-            <p class="text-text-primary/65 text-sm leading-relaxed">Een halve marathon lopen, een tocht in de bergen afleggen en blijven winnen aan de pingtafel. Fysiek en mentaal scherp blijven is voor mij net zo belangrijk als professioneel groeien.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══ CV SECTIE ═══ -->
-      <section class="fade-up visible">
-        <div class="cv-box">
-          <div class="space-y-3 flex-1 min-w-0">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-semibold text-white/70 uppercase tracking-wider">
-              <i class="fa-solid fa-file-lines text-accent"></i>
-              Curriculum Vitae
-            </div>
-            <h2 class="text-3xl font-semibold text-white">Wil je meer weten?</h2>
-            <p class="text-white/65 leading-relaxed max-w-lg">
-              Bekijk mijn volledige CV online of download het als PDF. Je vindt er een overzicht van mijn opleiding, ervaring, vaardigheden en tools waar ik mee werk.
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-            <a href="cv.html" class="cv-btn cv-btn-secondary">
-              <i class="fa-solid fa-eye"></i>
-              Bekijk CV
-            </a>
-            <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf" class="cv-btn cv-btn-primary">
-              <i class="fa-solid fa-download"></i>
-              Download PDF
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </div>
-
-  <footer class="mt-24 py-8 px-6 border-t border-border text-center text-text-primary/50 text-sm">
+  <footer class="py-8 px-6 border-t border-border text-center text-text-primary/50 text-sm">
     &copy; 2026 Design By Maarten - Alle rechten voorbehouden.
   </footer>
 
