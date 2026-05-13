@@ -585,7 +585,7 @@ img {
 .section-heading h2 {
   margin-top: 0.8rem;
   color: var(--color-text);
-  font-size: clamp(2rem, 6vw, 3.75rem);
+  font-size: clamp(1.85rem, 4.8vw, 3rem);
   font-weight: 650;
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -643,7 +643,7 @@ img {
 .service-card h3 {
   margin-top: 0.65rem;
   color: var(--color-text);
-  font-size: clamp(1.65rem, 5vw, 2.45rem);
+  font-size: clamp(1.45rem, 3.8vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.12;
@@ -818,7 +818,7 @@ h3,
 .service-card h3,
 .work-card h3,
 .process-card h3 {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
 }
 
 body {
@@ -852,10 +852,10 @@ body {
 .detail-hero h1 {
   margin-top: 0.75rem;
   color: var(--color-text);
-  font-size: clamp(2.55rem, 8vw, 5.7rem);
+  font-size: clamp(2.25rem, 6vw, 4.6rem);
   font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 0.96;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
 }
 
 .portfolio-hero p,
@@ -1002,9 +1002,9 @@ body {
 .case-content h2 {
   margin-top: 1.05rem;
   color: var(--color-text);
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
   font-weight: 700;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
@@ -1171,7 +1171,7 @@ body {
   display: block;
   margin-top: 0.45rem;
   color: var(--color-text);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 1.15rem;
   line-height: 1.25;
 }
@@ -1204,10 +1204,10 @@ body {
 .about-cta h2 {
   margin-top: 0.75rem;
   color: var(--color-text);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
   font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.02;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 .detail-story p,
@@ -1348,7 +1348,7 @@ body {
 .about-proof strong {
   display: block;
   color: var(--color-text);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 1.35rem;
 }
 
@@ -1375,7 +1375,7 @@ body {
 .timeline-modern h3 {
   margin-top: 0.85rem;
   color: var(--color-text);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1510,4 +1510,177 @@ body {
 
 .hidden {
   display: none !important;
+}
+
+/* Final refinement: calmer headings, premium navbar and restored timeline */
+.site-nav {
+  top: 0.75rem;
+  left: 50%;
+  right: auto;
+  width: min(calc(100% - 1.5rem), 1180px);
+  transform: translateX(-50%);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 55px rgba(50, 50, 50, 0.08);
+}
+
+.site-nav .h-20 {
+  height: 4.35rem;
+}
+
+.site-nav img {
+  max-height: 2.35rem;
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.nav-link::after {
+  bottom: -0.38rem;
+}
+
+.nav-cta {
+  padding: 0.68rem 1.05rem;
+  font-size: 0.88rem;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  border-radius: 1.4rem;
+}
+
+.hero-shell {
+  padding-top: 8.5rem;
+}
+
+.hero-shell h1 {
+  max-width: 13ch;
+}
+
+.portfolio-hero h1,
+.about-hero h1,
+.detail-hero h1 {
+  max-width: 12.5ch;
+}
+
+.about-timeline-list {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.about-timeline-list::before {
+  content: '';
+  position: absolute;
+  top: 0.7rem;
+  bottom: 0.7rem;
+  left: 10.1rem;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(255, 174, 0, 0.1), rgba(255, 174, 0, 0.75), rgba(255, 174, 0, 0.1));
+}
+
+.timeline-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8rem 2.4rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.timeline-date {
+  padding-top: 0.95rem;
+  color: rgba(50, 50, 50, 0.55);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.timeline-dot {
+  position: relative;
+  z-index: 1;
+  width: 1rem;
+  height: 1rem;
+  margin: 1rem auto 0;
+  border: 4px solid white;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px rgba(255, 174, 0, 0.35), 0 12px 24px rgba(255, 174, 0, 0.25);
+}
+
+.timeline-card {
+  border: 1px solid var(--color-border);
+  border-radius: 1.35rem;
+  background: white;
+  padding: 1.25rem;
+  box-shadow: 0 14px 40px rgba(50, 50, 50, 0.05);
+}
+
+.timeline-card h3 {
+  color: var(--color-text);
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.timeline-card p {
+  margin-top: 0.55rem;
+  color: rgba(50, 50, 50, 0.64);
+  line-height: 1.65;
+}
+
+@media (max-width: 767px) {
+  .site-nav {
+    width: min(calc(100% - 1rem), 1180px);
+    border-radius: 1.35rem;
+  }
+
+  .site-nav .h-20 {
+    height: 4rem;
+  }
+
+  .hero-shell {
+    padding-top: 7.25rem;
+  }
+
+  .portfolio-hero h1,
+  .about-hero h1,
+  .detail-hero h1 {
+    max-width: 13ch;
+  }
+
+  .about-timeline-list::before {
+    left: 0.5rem;
+  }
+
+  .timeline-entry {
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .timeline-date {
+    grid-column: 2;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .timeline-dot {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-top: 0.25rem;
+  }
+
+  .timeline-card {
+    grid-column: 2;
+  }
 }
