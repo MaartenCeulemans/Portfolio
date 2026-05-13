@@ -28,15 +28,29 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-background text-text-primary">
-
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border">
-    <img src="images/designbymaarten.png" width="250px"><a href="index.html"></a></img>
-    <div class="flex items-center gap-8">
-      <a href="index.html"     class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Home</a>
-      <a href="portfolio.html" class="text-sm font-medium text-text-primary/70 hover:text-accent transition-colors">Portfolio</a>
-      <a href="about.html"     class="text-sm font-medium text-accent">Over Mij</a>
-      <a href="contact.html"   class="text-sm font-medium bg-accent text-white px-5 py-2 rounded-full hover:bg-accent/90 transition-colors">Contact</a>
+  <nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border" aria-label="Hoofdnavigatie">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Design By Maarten home">
+          <img src="images/designbymaarten.png" alt="Design By Maarten" class="h-11 w-auto max-w-[210px]" width="250" height="56" />
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="about.html" class="nav-link active">Over mij</a>
+          <a href="contact.html" class="nav-cta">Project starten</a>
+        </div>
+        <button class="mobile-menu-toggle md:hidden" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu openen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="portfolio.html" class="mobile-link">Portfolio</a>
+      <a href="about.html" class="mobile-link active">Over mij</a>
+      <a href="contact.html" class="mobile-link mobile-cta">Project starten</a>
     </div>
   </nav>
 
