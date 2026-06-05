@@ -1,219 +1,217 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Design By Maarten helpt zelfstandigen en kleine bedrijven met professionele fotografie en conversiegerichte websites die vertrouwen opbouwen en aanvragen opleveren." />
-  <title>Design By Maarten | Fotografie & Webdesign</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Maarten Ceulemans — informatica student, fotograaf en webdeveloper uit België."/>
+  <title>Design By Maarten</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link rel="shortcut icon" type="image/png" href="images/favicon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            background: '#ffffff',
-            'background-secondary': '#ededed',
-            foreground: '#323232',
-            'text-primary': '#323232',
-            accent: '#ffae00',
-            'accent-foreground': '#ffffff',
-            border: 'rgba(50,50,50,0.1)',
-          },
-          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], display: ['Manrope', 'sans-serif'] },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css"/>
 </head>
-<body class="bg-background text-text-primary min-h-screen">
+<body class="has-hero">
 
-  <!-- Navigation -->
-  <nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border" aria-label="Hoofdnavigatie">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-20 items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Design By Maarten home">
-          <img src="images/designbymaarten.png" alt="Design By Maarten" class="h-11 w-auto max-w-[210px]" width="250" height="56" />
-        </a>
-        <div class="hidden md:flex items-center gap-8">
-          <a href="index.html" class="nav-link active">Home</a>
-          <a href="portfolio.html" class="nav-link">Portfolio</a>
-          <a href="about.html" class="nav-link">Over mij</a>
-          <a href="contact.html" class="nav-cta">Project starten</a>
-        </div>
-        <button class="mobile-menu-toggle md:hidden" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu openen">
-          <span></span><span></span><span></span>
-        </button>
+<!-- NAV -->
+<nav class="nav nav--clear" id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
+    </a>
+    <div class="nav-links nav-right">
+      <a href="index.html"     class="nav-link active">Home</a>
+      <a href="portfolio.html" class="nav-link">Portfolio</a>
+      <a href="about.html"     class="nav-link">Over mij</a>
+      <a href="contact.html"   class="nav-cta">Contact</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html"     class="nav-drawer-link active">Home</a>
+    <a href="portfolio.html" class="nav-drawer-link">Portfolio</a>
+    <a href="about.html"     class="nav-drawer-link">Over mij</a>
+    <a href="contact.html"   class="nav-drawer-cta">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-roles">
+        <span>Informatica student</span>
+        <span class="dot"></span>
+        <span>Fotograaf</span>
+        <span class="dot"></span>
+        <span>Developer</span>
+      </div>
+      <h1 class="hero-name">Maarten <em>Ceulemans</em></h1>
+      <p class="hero-tagline">Ik bouw websites die werken en maak beelden die verhalen vertellen. Gebaseerd in België, open voor samenwerking.</p>
+      <div class="hero-btns">
+        <a href="portfolio.html" class="btn btn-fill">Bekijk portfolio <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="about.html"     class="btn btn-ghost-w">Over mij</a>
       </div>
     </div>
-    <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
-      <a href="index.html" class="mobile-link active">Home</a>
-      <a href="portfolio.html" class="mobile-link">Portfolio</a>
-      <a href="about.html" class="mobile-link">Over mij</a>
-      <a href="contact.html" class="mobile-link mobile-cta">Project starten</a>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down"></i>
     </div>
-  </nav>
+  </section>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-shell relative overflow-hidden px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pt-40 lg:pb-24">
-      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div class="absolute -top-24 right-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl"></div>
-        <div class="absolute bottom-8 left-0 h-64 w-64 rounded-full bg-accent/10 blur-3xl"></div>
+  <!-- DIENSTEN -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="sec-head center fade-up">
+        <span class="eyebrow">Wat ik doe</span>
+        <h2 class="sec-title">Van concept tot <em>resultaat</em>.</h2>
+        <p class="sec-sub">Een breed scala aan vaardigheden voor projecten, opdrachten en samenwerkingen.</p>
       </div>
-
-      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] relative z-10">
-        <div class="space-y-8 fade-up visible">
-          <div class="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-sm font-semibold text-text-primary">
-            <span class="h-2 w-2 rounded-full bg-accent"></span>
-            Fotografie & webdesign voor merken die willen groeien
-          </div>
-          <div class="space-y-5">
-            <h1 class="font-display max-w-4xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-text-primary sm:text-5xl lg:text-6xl">
-              Beelden die overtuigen. Websites die klanten binnenhalen.
-            </h1>
-            <p class="max-w-2xl text-lg leading-8 text-text-primary/70 sm:text-xl">
-              Ik help zelfstandigen, events en kleine bedrijven met professionele fotografie en strakke websites die snel duidelijk maken wie je bent, vertrouwen opbouwen en bezoekers laten converteren.
-            </p>
-          </div>
-          <div class="flex flex-col gap-3 sm:flex-row">
-            <a href="contact.html" class="btn-primary inline-flex items-center justify-center gap-3 rounded-full bg-accent px-7 py-4 text-base font-semibold text-white shadow-lg shadow-accent/20 sm:px-8">
-              Project starten
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a href="#diensten" class="inline-flex items-center justify-center gap-3 rounded-full border border-border bg-white px-7 py-4 text-base font-semibold text-text-primary transition hover:border-accent/40 hover:text-accent sm:px-8">
-              Kies je dienst
-              <i class="fa-solid fa-chevron-down text-sm"></i>
-            </a>
-          </div>
-          <div class="grid max-w-xl grid-cols-3 gap-3 pt-4">
-            <div class="metric-card"><strong>2</strong><span>diensten</span></div>
-            <div class="metric-card"><strong>24u</strong><span>reactie</span></div>
-            <div class="metric-card"><strong>100%</strong><span>op maat</span></div>
-          </div>
-        </div>
-
-        <div class="hero-visual fade-up visible" style="transition-delay:0.15s">
-          <div class="hero-card hero-card-main">
-            <img src="images/malmedy (12).jpg" alt="Professionele fotografie door Design By Maarten" width="720" height="900" class="h-full w-full object-cover" />
-            <div class="absolute inset-x-4 bottom-4 rounded-2xl bg-white/92 p-4 shadow-xl backdrop-blur">
-              <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent">Fotografie</p>
-              <p class="mt-1 font-semibold text-text-primary">Reportages, events en sterke merkbeelden.</p>
-            </div>
-          </div>
-          <div class="hero-floating-card">
-            <i class="fa-solid fa-laptop-code text-accent"></i>
-            <div>
-              <p class="font-semibold text-text-primary">Webdesign</p>
-              <p class="text-sm text-text-primary/60">Modern, responsive en conversiegericht.</p>
-            </div>
-          </div>
-        </div>
+      <div class="services-grid">
+        <article class="svc-card fade-up">
+          <div class="svc-icon"><i class="fa-solid fa-camera"></i></div>
+          <h3>Fotografie</h3>
+          <p>Events, portretten, landschappen en commercieel werk — met oog voor licht, compositie en sfeer.</p>
+        </article>
+        <article class="svc-card fade-up" style="transition-delay:.08s">
+          <div class="svc-icon"><i class="fa-solid fa-display"></i></div>
+          <h3>Webdesign</h3>
+          <p>Moderne, responsive websites met een heldere structuur, clean design en aandacht voor de gebruiker.</p>
+        </article>
+        <article class="svc-card fade-up" style="transition-delay:.16s">
+          <div class="svc-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Development</h3>
+          <p>Custom applicaties gebouwd met Laravel, PHP, JavaScript en Tailwind CSS — van idee tot werkend product.</p>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Services Section -->
-    <section id="diensten" class="section-pad bg-background-secondary px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-heading fade-up">
-          <span class="eyebrow">Kies je groeipad</span>
-          <h2>Één creatieve partner voor je beeld én je digitale ervaring.</h2>
-          <p>Heldere pakketten voor ondernemers die snel professioneel voor de dag willen komen zonder onnodige complexiteit.</p>
-        </div>
-        <div class="grid gap-6 lg:grid-cols-2">
-          <article class="service-card fade-up">
-            <div class="service-icon"><i class="fa-solid fa-camera"></i></div>
-            <p class="service-label">Voor events, portretten en content</p>
-            <h3>Fotografie die je merk menselijk en betrouwbaar maakt.</h3>
-            <p>Van sfeerbeelden tot portretten en social content: je krijgt beelden die meteen inzetbaar zijn voor website, socials en campagnes.</p>
-            <ul class="service-list">
-              <li><i class="fa-solid fa-check"></i> Voorbespreking met shotlist</li>
-              <li><i class="fa-solid fa-check"></i> Selectie en professionele nabewerking</li>
-              <li><i class="fa-solid fa-check"></i> Levering geoptimaliseerd voor web en print</li>
-            </ul>
-            <a href="contact.html?service=fotografie" class="service-link">Boek een sessie <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-          <article class="service-card featured fade-up" style="transition-delay:0.12s">
-            <div class="service-icon"><i class="fa-solid fa-display"></i></div>
-            <p class="service-label">Voor zelfstandigen en kleine bedrijven</p>
-            <h3>Webdesign dat bezoekers richting aanvraag begeleidt.</h3>
-            <p>Een snelle, responsive website met duidelijke structuur, sterke copy en CTA’s zodat potentiële klanten direct weten waarom ze voor jou moeten kiezen.</p>
-            <ul class="service-list">
-              <li><i class="fa-solid fa-check"></i> Mobile-first UX en heldere informatiearchitectuur</li>
-              <li><i class="fa-solid fa-check"></i> Conversiegerichte landingspagina’s</li>
-              <li><i class="fa-solid fa-check"></i> SEO-basis en snelle laadtijden</li>
-            </ul>
-            <a href="contact.html?service=webdesign" class="service-link">Start je website <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Proof / Portfolio -->
-    <section class="section-pad px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-heading fade-up">
+  <!-- WERK -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head fade-up" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+        <div>
           <span class="eyebrow">Uitgelicht werk</span>
-          <h2>Een selectie die fotografie en webdesign samenbrengt.</h2>
-          <p>Bekijk hoe beeld, merkgevoel en digitale presentatie elkaar versterken.</p>
+          <h2 class="sec-title">Een selectie van mijn <em>projecten</em>.</h2>
         </div>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="portfolio.html" class="work-card img-zoom fade-up">
-            <img src="images/malmedy (38).jpg" alt="Eventfotografie portfolio" width="600" height="760" />
-            <div><span>Fotografie</span><h3>Event & sfeerreportages</h3></div>
-          </a>
-          <a href="portfolio.html" class="work-card img-zoom fade-up" style="transition-delay:0.1s">
-            <img src="images/designbymaarten.png" alt="Webdesign portfolio Design By Maarten" width="600" height="760" class="object-contain bg-background-secondary p-10" />
-            <div><span>Webdesign</span><h3>Heldere websites voor ondernemers</h3></div>
-          </a>
-          <a href="portfolio.html" class="work-card img-zoom fade-up" style="transition-delay:0.2s">
-            <img src="images/debourgondier.png" alt="Branding en webproject De Bourgondiër" width="600" height="760" class="object-contain bg-white p-8" />
-            <div><span>Brand presence</span><h3>Van content naar conversie</h3></div>
-          </a>
+        <a href="portfolio.html" class="btn btn-stroke btn-sm">Alles bekijken <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="work-grid">
+        <a href="project-detail.html?id=3" class="work-item fade-up">
+          <img src="images/kasteel_reinhartstein.jpg" alt="Malmedy"/>
+          <div class="work-overlay">
+            <span class="work-cat">Fotografie</span>
+            <div class="work-title">Malmedy — Ardennen</div>
+          </div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </a>
+        <a href="project-detail.html?id=4" class="work-item fade-up" style="transition-delay:.08s">
+          <img src="images/designbymaarten.png" alt="Design By Maarten" style="object-fit:contain;background:#f0ede8;padding:2rem"/>
+          <div class="work-overlay">
+            <span class="work-cat">Webdesign</span>
+            <div class="work-title">Design By Maarten</div>
+          </div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </a>
+        <a href="project-detail.html?id=5" class="work-item fade-up" style="transition-delay:.16s">
+          <img src="images/debourgondier.png" alt="De Bourgondiër" style="object-fit:contain;background:#faf8f4;padding:2rem"/>
+          <div class="work-overlay">
+            <span class="work-cat">Webdesign</span>
+            <div class="work-title">De Bourgondiër</div>
+          </div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AANPAK -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="sec-head center fade-up">
+        <span class="eyebrow">Mijn aanpak</span>
+        <h2 class="sec-title">Hoe ik <em>werk</em>.</h2>
+        <p class="sec-sub">Van idee naar afgewerkt resultaat in drie heldere stappen.</p>
+      </div>
+      <div class="process-grid">
+        <div class="proc-card fade-up">
+          <div class="proc-num">01</div>
+          <h3>Begrijpen</h3>
+          <p>Ik start bij het doel. Wat wil je bereiken, voor wie en waarom? Pas als ik het probleem snap, begin ik met oplossen.</p>
+        </div>
+        <div class="proc-card fade-up" style="transition-delay:.08s">
+          <div class="proc-num">02</div>
+          <h3>Maken</h3>
+          <p>Of het code, foto's of design is — ik werk met focus op kwaliteit, detail en een heldere visuele richting.</p>
+        </div>
+        <div class="proc-card fade-up" style="transition-delay:.16s">
+          <div class="proc-num">03</div>
+          <h3>Afleveren</h3>
+          <p>Een afgewerkt resultaat dat klaar is voor gebruik. Clean, responsive en goed gedocumenteerd waar nodig.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Process -->
-    <section class="section-pad bg-background-secondary px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-heading fade-up">
-          <span class="eyebrow">Aanpak</span>
-          <h2>Simpel proces, professioneel resultaat.</h2>
-          <p>Geen lange trajecten zonder richting, wel duidelijke stappen en snelle feedbackmomenten.</p>
+  <!-- CTA -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-strip fade-up">
+        <div>
+          <span class="eyebrow">Samenwerken</span>
+          <h2>Heb je een project in gedachten?</h2>
+          <p>Ik hoor graag van je — website, fotoshoot of gewoon een vraag.</p>
         </div>
-        <div class="grid gap-4 md:grid-cols-3">
-          <div class="process-card fade-up"><span>01</span><h3>Strategie</h3><p>We bepalen doelgroep, boodschap, aanbod en de belangrijkste CTA.</p></div>
-          <div class="process-card fade-up" style="transition-delay:0.1s"><span>02</span><h3>Creatie</h3><p>Ik ontwerp, fotografeer of bouw met focus op merkgevoel en gebruiksgemak.</p></div>
-          <div class="process-card fade-up" style="transition-delay:0.2s"><span>03</span><h3>Launch</h3><p>Je krijgt een afgewerkt resultaat dat klaar is om aanvragen te genereren.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div class="mx-auto max-w-5xl rounded-[2rem] bg-text-primary p-8 text-center text-white shadow-2xl sm:p-12 lg:p-16 fade-up">
-        <span class="eyebrow text-accent">Klaar voor meer aanvragen?</span>
-        <h2 class="font-display mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">Laat je fotografie en website eindelijk voor je werken.</h2>
-        <p class="mx-auto mt-5 max-w-2xl text-white/70">Vertel kort wat je nodig hebt. Ik denk mee over de slimste route voor jouw merk, budget en timing.</p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="contact.html" class="btn-primary inline-flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 font-semibold text-white">Plan een kennismaking <i class="fa-solid fa-arrow-right"></i></a>
-          <a href="portfolio.html" class="inline-flex items-center justify-center gap-3 rounded-full bg-white/10 px-8 py-4 font-semibold text-white transition hover:bg-white/15">Bekijk bewijs <i class="fa-solid fa-images"></i></a>
+        <div class="cta-strip-btns">
+          <a href="contact.html" class="btn btn-fill">Start een project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="about.html"   class="btn btn-stroke">Over mij</a>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="py-8 px-6 border-t border-border text-center text-text-primary/50 text-sm">
-    &copy; 2026 Design By Maarten - Alle rechten voorbehouden.
-  </footer>
+</main>
 
-  <script src="js/main.js"></script>
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
+      <p>Informatica student, fotograaf en developer uit Wechelderzande, België. Beschikbaar voor fotografie, webdesign en development projecten.</p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/maartencmans" target="_blank" rel="noopener" class="footer-soc" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/maarten-ceulemans/" target="_blank" rel="noopener" class="footer-soc" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <span class="footer-col-ttl">Navigatie</span>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">Over mij</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-ttl">Contact</span>
+      <div class="footer-contact-row"><i class="fa-solid fa-envelope"></i><a href="mailto:info@designbymaarten.com">info@designbymaarten.com</a></div>
+      <div class="footer-contact-row"><i class="fa-solid fa-phone"></i><a href="tel:+32468230822">+32 468 23 08 22</a></div>
+      <div class="footer-contact-row"><i class="fa-solid fa-location-dot"></i><span>Lille (Wechelderzande), België</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2026 Design By Maarten &mdash; Alle rechten voorbehouden.</span>
+    <span class="footer-made">Gemaakt met passie in België</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

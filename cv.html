@@ -3,139 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Curriculum Vitae – Maarten Ceulemans</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta name="description" content="Curriculum Vitae van Maarten Ceulemans."/>
+  <title>Curriculum Vitae – Design By Maarten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link rel="shortcut icon" type="image/png" href="images/favicon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            background: '#ffffff',
-            'background-secondary': '#ededed',
-            'text-primary': '#323232',
-            accent: '#ffae00',
-            border: 'rgba(50,50,50,0.1)',
-          },
-          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], display: ['Manrope', 'sans-serif'] },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css"/>
   <style>
-    body { background: #e8e8e8; }
-
+    .cv-page-hdr {
+      padding-top: calc(var(--nav-h) + 3.5rem);
+      padding-bottom: 2rem;
+    }
+    .pdf-frame-wrapper {
+      max-width: 1000px;
+      margin: 0 auto 4rem;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
     .pdf-frame {
       width: 100%;
       height: calc(100vh - 200px);
       min-height: 680px;
-      border: none;
-      border-radius: 16px;
-      box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
       display: block;
-      background: white;
+      background: var(--white);
     }
-
+    .cv-header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
     @media print {
-      nav, .no-print { display: none !important; }
-      body { background: white; padding: 0; }
-      .pdf-frame { height: 100vh; border-radius: 0; box-shadow: none; }
+      nav, .footer, .no-print { display: none !important; }
+      body { background: var(--white); padding: 0; }
+      .pdf-frame { height: 100vh; border-radius: 0; box-shadow: none; border: none; }
+      .pdf-frame-wrapper { max-width: none; padding: 0; margin: 0; }
     }
   </style>
 </head>
-<body class="text-text-primary min-h-screen">
-  <!-- Navigation -->
-  <nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border" aria-label="Hoofdnavigatie">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-20 items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Design By Maarten home">
-          <img src="images/designbymaarten.png" alt="Design By Maarten" class="h-11 w-auto max-w-[210px]" width="250" height="56" />
-        </a>
-        <div class="hidden md:flex items-center gap-8">
-          <a href="index.html" class="nav-link">Home</a>
-          <a href="portfolio.html" class="nav-link">Portfolio</a>
-          <a href="about.html" class="nav-link active">Over mij</a>
-          <a href="contact.html" class="nav-cta">Project starten</a>
-        </div>
-        <button class="mobile-menu-toggle md:hidden" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu openen">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+<body>
+
+<nav class="nav nav--solid" id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
+    </a>
+    <div class="nav-links nav-right">
+      <a href="index.html"     class="nav-link">Home</a>
+      <a href="portfolio.html" class="nav-link">Portfolio</a>
+      <a href="about.html"     class="nav-link">Over mij</a>
+      <a href="contact.html"   class="nav-cta">Contact</a>
     </div>
-    <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
-      <a href="index.html" class="mobile-link">Home</a>
-      <a href="portfolio.html" class="mobile-link">Portfolio</a>
-      <a href="about.html" class="mobile-link active">Over mij</a>
-      <a href="contact.html" class="mobile-link mobile-cta">Project starten</a>
-    </div>
-  </nav>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html"     class="nav-drawer-link">Home</a>
+    <a href="portfolio.html" class="nav-drawer-link">Portfolio</a>
+    <a href="about.html"     class="nav-drawer-link">Over mij</a>
+    <a href="contact.html"   class="nav-drawer-cta">Contact</a>
+  </div>
+</nav>
 
-  <!-- Page content -->
-  <div class="pt-28 pb-12 px-6">
-    <div class="max-w-5xl mx-auto">
-
-      <!-- Header boven de PDF -->
-      <div class="no-print flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <div class="flex items-center gap-2 text-text-primary/50 text-sm mb-1">
-            <a href="about.html" class="hover:text-accent transition-colors inline-flex items-center gap-1.5">
-              <i class="fa-solid fa-arrow-left text-xs"></i> Over Mij
-            </a>
-            <span>/</span>
-            <span class="text-text-primary font-medium">CV</span>
-          </div>
-          <h1 class="text-2xl font-light text-text-primary">
-            Curriculum <span class="font-semibold">Vitae</span>
-          </h1>
-          <p class="text-sm text-text-primary/50 mt-0.5">Maarten Ceulemans — 2026</p>
-        </div>
-        <a href="CV_Maarten_Ceulemans.pdf"
-           download="CV_Maarten_Ceulemans.pdf"
-           class="inline-flex items-center gap-2.5 bg-accent text-white font-semibold text-sm px-6 py-3 rounded-full shadow-lg hover:bg-accent/90 hover:scale-105 transition-all flex-shrink-0">
-          <i class="fa-solid fa-download"></i>
-          Download PDF
-        </a>
+<main>
+  <div class="cv-page-hdr wrap">
+    <div class="cv-header-content no-print fade-up visible">
+      <div>
+        <span class="eyebrow" style="margin-bottom: 0.5rem;">
+          <a href="about.html" style="color:var(--sub); text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Over Mij</a> / CV
+        </span>
+        <h1 class="sec-title" style="margin-bottom: 0.2rem;">Curriculum <em>Vitae</em></h1>
+        <p class="sec-sub">Maarten Ceulemans — 2026</p>
       </div>
-
-      <!-- PDF iframe -->
-      <iframe
-        class="pdf-frame"
-        src="CV_Maarten_Ceulemans.pdf"
-        title="CV Maarten Ceulemans">
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:400px;gap:16px;background:white;border-radius:16px;padding:32px;text-align:center;">
-          <i class="fa-solid fa-file-pdf" style="font-size:3rem;color:#ffae00;"></i>
-          <p style="font-family:'Plus Jakarta Sans',sans-serif;color:#323232;">Je browser ondersteunt geen inline PDF-weergave.</p>
-          <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf"
-             style="display:inline-flex;align-items:center;gap:8px;background:#ffae00;color:white;padding:12px 24px;border-radius:99px;font-weight:600;text-decoration:none;">
-            <i class="fa-solid fa-download"></i> Download CV
-          </a>
-        </div>
-      </iframe>
-
-      <!-- Footer onder de PDF -->
-      <div class="no-print flex items-center justify-center gap-4 mt-6">
-        <a href="about.html"
-           class="inline-flex items-center gap-2 text-sm font-medium text-text-primary/60 hover:text-accent transition-colors">
-          <i class="fa-solid fa-arrow-left text-xs"></i> Terug naar Over Mij
-        </a>
-        <span class="text-text-primary/20">|</span>
-        <a href="CV_Maarten_Ceulemans.pdf"
-           download="CV_Maarten_Ceulemans.pdf"
-           class="inline-flex items-center gap-2 text-sm font-medium text-text-primary/60 hover:text-accent transition-colors">
-          <i class="fa-solid fa-download text-xs"></i> Download als PDF
-        </a>
-      </div>
-
+      <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf" class="btn btn-fill">
+        <i class="fa-solid fa-download"></i> Download PDF
+      </a>
     </div>
   </div>
 
-  <footer class="no-print py-6 px-6 border-t border-border text-center text-text-primary/40 text-sm">
-    &copy; 2026 Design By Maarten — Alle rechten voorbehouden.
-  </footer>
+  <div class="pdf-frame-wrapper fade-up visible">
+    <iframe
+      class="pdf-frame"
+      src="CV_Maarten_Ceulemans.pdf"
+      title="CV Maarten Ceulemans">
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:400px;gap:16px;background:var(--white);border-radius:var(--radius-lg);padding:32px;text-align:center;">
+        <i class="fa-solid fa-file-pdf" style="font-size:3rem;color:var(--accent);"></i>
+        <p style="color:var(--text);">Je browser ondersteunt geen inline PDF-weergave.</p>
+        <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf" class="btn btn-fill">
+          <i class="fa-solid fa-download"></i> Download CV
+        </a>
+      </div>
+    </iframe>
+    
+    <div class="no-print" style="display:flex; justify-content:center; gap:1.5rem; margin-top:2rem;">
+      <a href="about.html" style="font-size:.875rem; color:var(--sub); font-weight:600;"><i class="fa-solid fa-arrow-left"></i> Terug naar Over Mij</a>
+      <span style="color:var(--border);">|</span>
+      <a href="CV_Maarten_Ceulemans.pdf" download style="font-size:.875rem; color:var(--sub); font-weight:600;"><i class="fa-solid fa-download"></i> Download als PDF</a>
+    </div>
+  </div>
+</main>
 
-  <script src="js/main.js"></script>
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
+      <p>Informatica student, fotograaf en developer uit Wechelderzande, België. Beschikbaar voor fotografie, webdesign en development projecten.</p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/maartencmans" target="_blank" rel="noopener" class="footer-soc" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/maarten-ceulemans/" target="_blank" rel="noopener" class="footer-soc" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <span class="footer-col-ttl">Navigatie</span>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">Over mij</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-ttl">Contact</span>
+      <div class="footer-contact-row"><i class="fa-solid fa-envelope"></i><a href="mailto:info@designbymaarten.com">info@designbymaarten.com</a></div>
+      <div class="footer-contact-row"><i class="fa-solid fa-phone"></i><a href="tel:+32468230822">+32 468 23 08 22</a></div>
+      <div class="footer-contact-row"><i class="fa-solid fa-location-dot"></i><span>Lille, België</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2026 Design By Maarten &mdash; Alle rechten voorbehouden.</span>
+    <span class="footer-made">Gemaakt met passie in België</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

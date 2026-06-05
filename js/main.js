@@ -1,69 +1,40 @@
-/**
- * main.js – shared interactions across all pages.
- * - Reveals elements on scroll.
- * - Powers the accessible mobile navigation.
- */
+/* main.js — scroll animations + nav behaviour */
 (function () {
   'use strict';
 
-  const ANIMATED_SELECTORS = '.fade-up, .fade-left, .fade-right, .scale-in';
+  /* ── Intersection observer for fade-up / fade-left / fade-right ── */
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(el => observer.observe(el));
 
-  function initScrollAnimations() {
-    const animatedElements = document.querySelectorAll(ANIMATED_SELECTORS);
+  /* ── Nav: transparent over hero, solid elsewhere ───────────────── */
+  const nav      = document.getElementById('main-nav');
+  const hasHero  = document.body.classList.contains('has-hero');
 
-    if (!('IntersectionObserver' in window)) {
-      animatedElements.forEach((el) => el.classList.add('visible'));
-      return;
+  function updateNav() {
+    if (!nav) return;
+    if (hasHero) {
+      const solid = window.scrollY > (window.innerHeight * 0.85);
+      nav.classList.toggle('nav--solid', solid);
+      nav.classList.toggle('nav--clear', !solid);
+    } else {
+      nav.classList.add('nav--solid');
+      nav.classList.remove('nav--clear');
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    animatedElements.forEach((el) => observer.observe(el));
   }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
 
-  function initMobileMenu() {
-    const toggle = document.querySelector('.mobile-menu-toggle');
-    const menu = document.getElementById('mobile-menu');
-
-    if (!toggle || !menu) return;
-
-    const setMenuState = (isOpen) => {
-      toggle.classList.toggle('is-open', isOpen);
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Menu sluiten' : 'Menu openen');
-      menu.hidden = !isOpen;
-      document.body.classList.toggle('menu-open', isOpen);
-    };
-
-    toggle.addEventListener('click', () => {
-      setMenuState(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenuState(false));
-    });
-
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setMenuState(false);
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.matchMedia('(min-width: 768px)').matches) setMenuState(false);
+  /* ── Mobile hamburger ───────────────────────────────────────────── */
+  const burger = document.getElementById('nav-burger');
+  const drawer = document.getElementById('nav-drawer');
+  if (burger && drawer) {
+    burger.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      burger.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
     });
   }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initScrollAnimations();
-    initMobileMenu();
-  });
 })();
