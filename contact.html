@@ -1,157 +1,190 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <meta name="description" content="Neem contact op met Maarten Ceulemans."/>
-  <title>Contact — Design By Maarten</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Maarten Ceulemans</title>
+  <meta name="description" content="Contacteer Maarten Ceulemans voor een website of een fotografieopdracht.">
+  <link rel="alternate" hreflang="nl" href="https://portfolio.mcvisuals.be/contact.html">
+  <link rel="alternate" hreflang="en" href="https://portfolio.mcvisuals.be/en/contact.html">
+  <link rel="icon" type="image/svg+xml" href="/images/logo/favicon.svg">
+  <link rel="icon" type="image/png" href="/images/favicon.png" sizes="any">
+  <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link rel="shortcut icon" type="image/png" href="images/favicon.png">
-  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-
-<nav class="nav nav--solid" id="main-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
-    </a>
-    <div class="nav-links nav-right">
-      <a href="index.html"     class="nav-link">Home</a>
-      <a href="portfolio.html" class="nav-link">Portfolio</a>
-      <a href="about.html"     class="nav-link">Over mij</a>
-      <a href="contact.html"   class="nav-cta active">Contact</a>
+<a class="skip-link" href="#inhoud">Naar de inhoud</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__name" href="/"><img class="site-header__logo" src="/images/logo/logo-mark.svg" width="128" height="128" alt="">Maarten Ceulemans</a>
+    <nav class="nav" aria-label="Hoofdmenu">
+<a class="nav__link" href="/">Home</a>
+      <a class="nav__link" href="/projecten.html">Projecten</a>
+      <a class="nav__link" href="/over-mij.html">Over mij</a>
+      <a class="nav__link" href="/cv.html">CV</a>
+    </nav>
+    <div class="tools">      <a class="nav__link nav__lang" href="/en/contact.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>      <a class="nav__cta" href="/contact.html" aria-current="page">Contact</a></div>
+  </div>
+</header>
+<main id="inhoud">
+<header class="page-hero">
+  <div class="container page-hero__inner">
+    <div class="page-hero__text">
+      <p class="label">Contact</p>
+      <h1>Website of fotoshoot<span class="accent">?</span></h1>
+      <p class="lead">In twee stappen: kies waarvoor je me contacteert, vul daarna je gegevens in. Ik antwoord via e-mail.</p>
     </div>
-    <button class="nav-burger" id="nav-burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="nav-drawer" id="nav-drawer">
-    <a href="index.html"     class="nav-drawer-link">Home</a>
-    <a href="portfolio.html" class="nav-drawer-link">Portfolio</a>
-    <a href="about.html"     class="nav-drawer-link">Over mij</a>
-    <a href="contact.html"   class="nav-drawer-cta">Contact</a>
-  </div>
-</nav>
-
-<header class="page-hdr">
-  <div class="wrap">
-    <span class="eyebrow">Laten we praten</span>
-    <h1>Contact</h1>
-    <p class="page-hdr-desc">Heb je een project of gewoon een vraag? Ik reageer doorgaans binnen 24 uur.</p>
   </div>
 </header>
 
-<main class="section">
-  <div class="wrap">
-    <div class="contact-grid">
+<div class="section inquiry">
+  <div class="container split">
+    <div class="split__main">
+    <form class="form" action="/contact-handler.php" method="post" novalidate data-contact-form
+          data-msg-required-reden="Kies waarvoor je me contacteert: een website of fotografie."
+          data-msg-required-naam="Vul je naam in."
+          data-msg-required-email="Vul je e-mailadres in, bv. naam@voorbeeld.be."
+          data-msg-invalid-email="Dit e-mailadres klopt niet. Controleer het, bv. naam@voorbeeld.be."
+          data-msg-required-bericht="Schrijf een kort bericht, zodat ik weet waarover het gaat."
+          data-msg-summary="Het formulier is nog niet verstuurd. Pas de velden in het rood aan."
+          data-msg-loading="Bezig met versturen..."
+          data-msg-success-title="Bedankt, je bericht is verstuurd."
+          data-msg-success="Ik antwoord via e-mail op het adres dat je opgaf."
+          data-msg-error-title="Je bericht is niet verstuurd."
+          data-msg-error="Er ging iets mis bij het versturen. Probeer het opnieuw, of mail me rechtstreeks op <a href=&quot;mailto:info@mcvisuals.be&quot;>info@mcvisuals.be</a>."
+          data-hint-website="Vertel kort over je bedrijf of vereniging, wat de website moet doen en of er al een site is."
+          data-hint-fotografie="Vertel kort over het event: wat, voor wie en wat je verwacht.">
 
-      <div class="fade-left visible">
-        <form id="contact-form" onsubmit="handleSubmit(event)">
-          <div class="form-field">
-            <label for="name"    class="f-label">Naam</label>
-            <input  type="text"  id="name"    name="name"    required class="f-input" placeholder="Jouw naam"/>
+      <ol class="steps" aria-label="Stappen" data-steps hidden>
+        <li class="steps__item" aria-current="step" data-step-indicator="1">Waarvoor</li>
+        <li class="steps__item" data-step-indicator="2">Jouw bericht</li>
+      </ol>
+
+      <div class="notice" role="status" aria-live="polite" data-form-status></div>
+
+      <div class="form-step" data-step="1">
+        <fieldset class="fieldset" data-field="reden" aria-describedby="reden-fout">
+          <legend class="fieldset__legend form-step__title">Waarvoor contacteer je mij?</legend>
+          <div class="choices choices--cards">
+            <label class="choice"><input type="radio" name="reden" value="website" required> <span class="choice__title">Website</span> <span class="choice__text">Je wil een nieuwe website voor je bedrijf, vereniging of jezelf.</span></label>
+            <label class="choice"><input type="radio" name="reden" value="fotografie"> <span class="choice__title">Fotografie</span> <span class="choice__text">Je wil een event, fuif, artiest, huwelijk of bedrijfsevent laten fotograferen.</span></label>
           </div>
-          <div class="form-field">
-            <label for="email"   class="f-label">E-mail</label>
-            <input  type="email" id="email"   name="email"   required class="f-input" placeholder="jouw@email.com"/>
-          </div>
-          <div class="form-field">
-            <label for="subject" class="f-label">Onderwerp</label>
-            <input  type="text"  id="subject" name="subject" required class="f-input" placeholder="Waar gaat het over?"/>
-          </div>
-          <div class="form-field">
-            <label for="message" class="f-label">Bericht</label>
-            <textarea id="message" name="message" required rows="6" class="f-input" style="resize:vertical" placeholder="Vertel me over je project..."></textarea>
-          </div>
-          <button type="submit" id="submit-btn" class="btn btn-fill" style="width:100%;justify-content:center;padding:.9rem">
-            <span id="btn-text">Verstuur bericht</span>
-            <i id="btn-icon" class="fa-solid fa-paper-plane"></i>
-          </button>
-        </form>
+          <p class="field__error" id="reden-fout"></p>
+        </fieldset>
+        <button class="btn" type="button" data-next hidden>Volgende stap</button>
       </div>
 
-      <div class="fade-right visible" style="transition-delay:.1s">
-        <h2 style="font-family:'DM Serif Display',serif;font-size:1.65rem;font-weight:400;color:var(--text);margin-bottom:1.75rem">Contactgegevens</h2>
+      <div class="form-step" data-step="2">
+        <h2 class="form-step__title" tabindex="-1" data-step-title hidden>Vertel me meer</h2>
+        <p class="form-summary" data-summary hidden><span>Gekozen: <strong data-summary-value></strong></span> <button class="btn-back" type="button" data-back>Wijzig</button></p>
 
-        <div style="display:flex;flex-direction:column;gap:1.35rem;margin-bottom:2rem">
-          <div class="ci-row">
-            <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
-            <div>
-              <div class="ci-label">E-mail</div>
-              <a href="mailto:info@designbymaarten.com" class="ci-val">info@designbymaarten.com</a>
-            </div>
+        <div class="field" data-website hidden>
+          <label class="field__label" for="scope">Wat heb je nodig? <span class="muted">(optioneel)</span></label>
+          <select class="field__input" id="scope" name="opdracht">
+            <option value="">Kies een optie</option>
+            <option>Een nieuwe website</option><option>Een redesign</option><option>Aanpassingen aan een bestaande site</option><option>Ik weet het nog niet</option>
+          </select>
+        </div>
+        <div class="field" data-only-for="fotografie">
+          <label class="field__label" for="soort">Soort event <span class="muted">(optioneel)</span></label>
+          <select class="field__input" id="soort" name="soort">
+            <option value="">Kies een soort</option>
+            <option>Festival</option>
+            <option>Fuif</option>
+            <option>Concert of optreden</option>
+            <option>Huwelijk</option>
+            <option>Bedrijfsevent</option>
+            <option>Iets anders</option>
+          </select>
+        </div>
+
+        <div class="field-row" data-only-for="fotografie">
+          <div class="field">
+            <label class="field__label" for="datum">Datum van het event <span class="muted">(optioneel)</span></label>
+            <input class="field__input" type="date" id="datum" name="datum">
           </div>
-          <div class="ci-row">
-            <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
-            <div>
-              <div class="ci-label">Telefoon</div>
-              <a href="tel:+32468230822" class="ci-val">+32 468 23 08 22</a>
-            </div>
-          </div>
-          <div class="ci-row">
-            <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div>
-              <div class="ci-label">Locatie</div>
-              <span class="ci-val">Lille (Wechelderzande), België</span>
-            </div>
+          <div class="field">
+            <label class="field__label" for="locatie">Locatie <span class="muted">(optioneel)</span></label>
+            <input class="field__input" type="text" id="locatie" name="locatie" placeholder="bv. Antwerpen">
           </div>
         </div>
 
-        <hr style="border:none;border-top:1px solid var(--border);margin-bottom:1.75rem"/>
-
-        <h2 style="font-family:'DM Serif Display',serif;font-size:1.65rem;font-weight:400;color:var(--text);margin-bottom:1.1rem">Volg mij</h2>
-        <div class="soc-row" style="margin-bottom:1.75rem">
-          <a href="https://instagram.com/maartencmans"               target="_blank" rel="noopener" class="soc-btn"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a>
-          <a href="https://www.linkedin.com/in/maarten-ceulemans/"   target="_blank" rel="noopener" class="soc-btn"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="naam">Naam</label>
+            <input class="field__input" type="text" id="naam" name="naam" autocomplete="name" required aria-describedby="naam-fout">
+            <p class="field__error" id="naam-fout"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="email">E-mailadres</label>
+            <input class="field__input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-fout">
+            <p class="field__error" id="email-fout"></p>
+          </div>
         </div>
 
-        <div class="note-card">
-          <h4>Wat na je bericht?</h4>
-          <p>Ik probeer binnen 24 uur te reageren. Voor dringende zaken kun je me via telefoon bereiken. Ik kijk altijd uit naar interessante samenwerkingen.</p>
+        <div class="field">
+          <label class="field__label" for="bericht">Bericht</label>
+          <p class="field__hint" id="bericht-hint" data-hint>Bij een website: wat ze moet doen. Bij een fotoshoot: welk event en waar.</p>
+          <textarea class="field__input" id="bericht" name="bericht" rows="6" required aria-describedby="bericht-hint bericht-fout"></textarea>
+          <p class="field__error" id="bericht-fout"></p>
+        </div>
+
+        <div class="review" data-review hidden>
+          <h3>Je aanvraag</h3>
+          <p data-review-details></p>
+          <p data-review-contact></p>
+        </div>
+        <input type="hidden" name="taal" value="nl">
+        <div class="actions">
+          <button class="btn" type="submit" data-submit>Verstuur bericht</button>
+          <button class="btn-back" type="button" data-back hidden>Vorige stap</button>
         </div>
       </div>
-
+    </form>
     </div>
+    <aside class="split__side" aria-label="Contactgegevens">
+      <section>
+        <h2 class="label">Rechtstreeks</h2>
+        <ul class="contact-list">
+          <li><a href="mailto:info@mcvisuals.be"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#mail"></use></svg>info@mcvisuals.be</a></li>
+          <li><a href="tel:+32468230822"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#phone"></use></svg>+32 468 23 08 22</a></li>
+          <li><a href="https://www.linkedin.com/in/maarten-ceulemans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#linkedin"></use></svg>in/maarten-ceulemans</a></li>
+          <li><a href="https://www.instagram.com/maartencmans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#instagram"></use></svg>@maartencmans</a></li>
+          <li><span class="contact-list__item"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#pin"></use></svg>Wechelderzande (Lille), België</span></li>
+        </ul>
+      </section>
+    </aside>
   </div>
+</div>
 </main>
-
-<footer class="footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
-      <p>Informatica student, fotograaf en developer uit Wechelderzande, België.</p>
-      <div class="footer-socials">
-        <a href="https://instagram.com/maartencmans" target="_blank" rel="noopener" class="footer-soc" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/maarten-ceulemans/" target="_blank" rel="noopener" class="footer-soc" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      </div>
-    </div>
-    <div>
-      <span class="footer-col-ttl">Navigatie</span>
-      <ul class="footer-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="about.html">Over mij</a></li>
-        <li><a href="contact.html">Contact</a></li>
+<footer class="site-footer">
+  <div class="container site-footer__main">
+    <h2 class="invitation">Samen iets<br>maken<span class="accent">?</span></h2>
+    <div class="site-footer__contact">
+      <a class="footer-cta__mail" href="mailto:info@mcvisuals.be">info@mcvisuals.be</a>
+      <ul class="socials" aria-label="Sociale media en contact">
+        <li><a class="socials__link" href="https://www.instagram.com/maartencmans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#instagram"></use></svg><span class="visually-hidden">Instagram</span></a></li>
+        <li><a class="socials__link" href="https://www.linkedin.com/in/maarten-ceulemans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#linkedin"></use></svg><span class="visually-hidden">LinkedIn</span></a></li>
+        <li><a class="socials__link" href="tel:+32468230822"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#phone"></use></svg><span class="visually-hidden">+32 468 23 08 22</span></a></li>
+        <li><a class="socials__link" href="https://mcvisuals.be"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#globe"></use></svg><span class="visually-hidden">mcvisuals.be</span></a></li>
       </ul>
     </div>
-    <div>
-      <span class="footer-col-ttl">Contact</span>
-      <div class="footer-contact-row"><i class="fa-solid fa-envelope"></i><a href="mailto:info@designbymaarten.com">info@designbymaarten.com</a></div>
-      <div class="footer-contact-row"><i class="fa-solid fa-phone"></i><a href="tel:+32468230822">+32 468 23 08 22</a></div>
-      <div class="footer-contact-row"><i class="fa-solid fa-location-dot"></i><span>Lille, België</span></div>
-    </div>
   </div>
-  <div class="footer-bottom">
-    <span class="footer-copy">&copy; 2026 Design By Maarten &mdash; Alle rechten voorbehouden.</span>
-    <span class="footer-made">Gemaakt met passie in België</span>
+  <div class="container site-footer__bottom">
+    <p>&copy; 2026 Maarten Ceulemans &middot; Wechelderzande (Lille), België</p>
+    <nav aria-label="Pagina's">
+      <ul class="site-footer__nav">
+          <li><a href="/projecten.html">Projecten</a></li>
+          <li><a href="/over-mij.html">Over mij</a></li>
+          <li><a href="/cv.html">CV</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>
-
-<script src="js/contact.js"></script>
-<script src="js/main.js"></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>

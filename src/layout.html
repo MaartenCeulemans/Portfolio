@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="alternate" hreflang="{{lang}}" href="{{self_url}}">
+  <link rel="alternate" hreflang="{{alt_lang}}" href="{{alt_url}}">
+  <link rel="icon" type="image/svg+xml" href="/images/logo/favicon.svg">
+  <link rel="icon" type="image/png" href="/images/favicon.png" sizes="any">
+  <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#inhoud">{{t_skip}}</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__name" href="{{home_url}}"><img class="site-header__logo" src="/images/logo/logo-mark.svg" width="128" height="128" alt="">Maarten Ceulemans</a>
+    <nav class="nav" aria-label="{{t_nav}}">
+{{nav}}
+    </nav>
+    <div class="tools">{{controls}}</div>
+  </div>
+</header>
+<main id="inhoud">
+{{content}}
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__main">
+    <h2 class="invitation">{{t_footer_cta}}<span class="accent">?</span></h2>
+    <div class="site-footer__contact">
+      <a class="footer-cta__mail" href="mailto:info@mcvisuals.be">info@mcvisuals.be</a>
+      <ul class="socials" aria-label="{{t_socials}}">
+        <li><a class="socials__link" href="https://www.instagram.com/maartencmans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#instagram"></use></svg><span class="visually-hidden">Instagram</span></a></li>
+        <li><a class="socials__link" href="https://www.linkedin.com/in/maarten-ceulemans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#linkedin"></use></svg><span class="visually-hidden">LinkedIn</span></a></li>
+        <li><a class="socials__link" href="tel:+32468230822"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#phone"></use></svg><span class="visually-hidden">+32 468 23 08 22</span></a></li>
+        <li><a class="socials__link" href="https://mcvisuals.be"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#globe"></use></svg><span class="visually-hidden">mcvisuals.be</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>&copy; 2026 Maarten Ceulemans &middot; Wechelderzande (Lille), {{t_country}}</p>
+    <nav aria-label="{{t_pages}}">
+      <ul class="site-footer__nav">
+{{footer_nav}}
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

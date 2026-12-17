@@ -1,148 +1,168 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Curriculum Vitae van Maarten Ceulemans."/>
-  <title>Curriculum Vitae – Design By Maarten</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cv - Maarten Ceulemans</title>
+  <meta name="description" content="Het cv van Maarten Ceulemans: werkervaring, opleiding, skills en talen, en het cv als pdf om te downloaden.">
+  <link rel="alternate" hreflang="nl" href="https://portfolio.mcvisuals.be/cv.html">
+  <link rel="alternate" hreflang="en" href="https://portfolio.mcvisuals.be/en/cv.html">
+  <link rel="icon" type="image/svg+xml" href="/images/logo/favicon.svg">
+  <link rel="icon" type="image/png" href="/images/favicon.png" sizes="any">
+  <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link rel="shortcut icon" type="image/png" href="images/favicon.png">
-  <link rel="stylesheet" href="css/styles.css"/>
-  <style>
-    .cv-page-hdr {
-      padding-top: calc(var(--nav-h) + 3.5rem);
-      padding-bottom: 2rem;
-    }
-    .pdf-frame-wrapper {
-      max-width: 1000px;
-      margin: 0 auto 4rem;
-      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
-    }
-    .pdf-frame {
-      width: 100%;
-      height: calc(100vh - 200px);
-      min-height: 680px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      display: block;
-      background: var(--white);
-    }
-    .cv-header-content {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-    }
-    @media print {
-      nav, .footer, .no-print { display: none !important; }
-      body { background: var(--white); padding: 0; }
-      .pdf-frame { height: 100vh; border-radius: 0; box-shadow: none; border: none; }
-      .pdf-frame-wrapper { max-width: none; padding: 0; margin: 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-
-<nav class="nav nav--solid" id="main-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
-    </a>
-    <div class="nav-links nav-right">
-      <a href="index.html"     class="nav-link">Home</a>
-      <a href="portfolio.html" class="nav-link">Portfolio</a>
-      <a href="about.html"     class="nav-link">Over mij</a>
-      <a href="contact.html"   class="nav-cta">Contact</a>
+<a class="skip-link" href="#inhoud">Naar de inhoud</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__name" href="/"><img class="site-header__logo" src="/images/logo/logo-mark.svg" width="128" height="128" alt="">Maarten Ceulemans</a>
+    <nav class="nav" aria-label="Hoofdmenu">
+<a class="nav__link" href="/">Home</a>
+      <a class="nav__link" href="/projecten.html">Projecten</a>
+      <a class="nav__link" href="/over-mij.html">Over mij</a>
+      <a class="nav__link" href="/cv.html" aria-current="page">CV</a>
+    </nav>
+    <div class="tools">      <a class="nav__link nav__lang" href="/en/cv.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>      <a class="nav__cta" href="/contact.html">Contact</a></div>
+  </div>
+</header>
+<main id="inhoud">
+<header class="page-hero resume-head">
+  <div class="container page-hero__inner">
+    <div class="page-hero__text">
+      <p class="label">Curriculum vitae &middot; 2026</p>
+      <h1>Mijn cv<span class="accent">.</span></h1>
+      <p class="lead">Maarten Ceulemans &middot; Wechelderzande, België</p>
+      <a class="resume-mail" href="mailto:info@mcvisuals.be">info@mcvisuals.be</a>
     </div>
-    <button class="nav-burger" id="nav-burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="nav-drawer" id="nav-drawer">
-    <a href="index.html"     class="nav-drawer-link">Home</a>
-    <a href="portfolio.html" class="nav-drawer-link">Portfolio</a>
-    <a href="about.html"     class="nav-drawer-link">Over mij</a>
-    <a href="contact.html"   class="nav-drawer-cta">Contact</a>
-  </div>
-</nav>
-
-<main>
-  <div class="cv-page-hdr wrap">
-    <div class="cv-header-content no-print fade-up visible">
-      <div>
-        <span class="eyebrow" style="margin-bottom: 0.5rem;">
-          <a href="about.html" style="color:var(--sub); text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Over Mij</a> / CV
-        </span>
-        <h1 class="sec-title" style="margin-bottom: 0.2rem;">Curriculum <em>Vitae</em></h1>
-        <p class="sec-sub">Maarten Ceulemans — 2026</p>
-      </div>
-      <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf" class="btn btn-fill">
-        <i class="fa-solid fa-download"></i> Download PDF
-      </a>
+    <div class="actions">
+        <a class="btn" href="/CV_Maarten_Ceulemans_2026.pdf" download><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#download"></use></svg>Download cv (pdf, 430 kB)</a>
+        <a class="link-arrow" href="/over-mij.html">Meer over mij</a>
     </div>
   </div>
+</header>
 
-  <div class="pdf-frame-wrapper fade-up visible">
-    <iframe
-      class="pdf-frame"
-      src="CV_Maarten_Ceulemans.pdf"
-      title="CV Maarten Ceulemans">
-      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:400px;gap:16px;background:var(--white);border-radius:var(--radius-lg);padding:32px;text-align:center;">
-        <i class="fa-solid fa-file-pdf" style="font-size:3rem;color:var(--accent);"></i>
-        <p style="color:var(--text);">Je browser ondersteunt geen inline PDF-weergave.</p>
-        <a href="CV_Maarten_Ceulemans.pdf" download="CV_Maarten_Ceulemans.pdf" class="btn btn-fill">
-          <i class="fa-solid fa-download"></i> Download CV
-        </a>
-      </div>
-    </iframe>
-    
-    <div class="no-print" style="display:flex; justify-content:center; gap:1.5rem; margin-top:2rem;">
-      <a href="about.html" style="font-size:.875rem; color:var(--sub); font-weight:600;"><i class="fa-solid fa-arrow-left"></i> Terug naar Over Mij</a>
-      <span style="color:var(--border);">|</span>
-      <a href="CV_Maarten_Ceulemans.pdf" download style="font-size:.875rem; color:var(--sub); font-weight:600;"><i class="fa-solid fa-download"></i> Download als PDF</a>
+<div class="section resume">
+  <div class="container split">
+    <div class="split__main timelines">
+      <nav class="resume-jump" aria-label="Cv-onderdelen">
+        <a href="#werk">Werkervaring ↓</a>
+        <a href="#opleiding">Opleiding ↓</a>
+        <a href="#skills">Skills ↓</a>
+      </nav>
+      <section aria-labelledby="werk">
+        <h2 class="section-title" id="werk">Werkervaring</h2>
+        <ol class="timeline">
+        <li class="timeline__item timeline__item--now">
+          <p class="timeline__date">2025 &ndash; heden</p>
+          <h3 class="timeline__title">Traiteurmedewerker</h3>
+          <p class="timeline__place">De Bourgondiër</p>
+          <p class="timeline__text">Gerechten voorbereiden, presenteren en serveren.</p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__date">Zomer 2025</p>
+          <h3 class="timeline__title">Helpdeskmedewerker</h3>
+          <p class="timeline__place">The Concept Group</p>
+          <p class="timeline__text">Vragen en technische problemen van gebruikers oplossen.</p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__date">Zomer 2024 &amp; 2025</p>
+          <h3 class="timeline__title">Beveiligingsmedewerker</h3>
+          <p class="timeline__place">Workaholix</p>
+          <p class="timeline__text">Toezicht en veiligheid binnen toegewezen zones.</p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__date">2022 &ndash; 2023</p>
+          <h3 class="timeline__title">Kassamedewerker</h3>
+          <p class="timeline__place">Carrefour</p>
+          <p class="timeline__text">Kassa, rekken aanvullen en winkelonderhoud.</p>
+        </li>
+        </ol>
+      </section>
+      <section aria-labelledby="opleiding">
+        <h2 class="section-title" id="opleiding">Opleiding</h2>
+        <ol class="timeline">
+        <li class="timeline__item timeline__item--now">
+          <p class="timeline__date">2024 &ndash; 2027</p>
+          <h3 class="timeline__title">Bachelor Toegepaste Informatica</h3>
+          <p class="timeline__place">Thomas More Geel</p>
+          <p class="timeline__text">Afstudeerrichting Application Development.</p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__date">2018 &ndash; 2024</p>
+          <h3 class="timeline__title">Secundair &ndash; Toegepaste Informatica</h3>
+          <p class="timeline__place">Immaculata Instituut, Oostmalle</p>
+        </li>
+        </ol>
+      </section>
     </div>
+    <aside class="split__side" aria-label="Skills en talen">
+      <h2 id="skills">Skills</h2>
+      <section>
+        <h3 class="label">Development</h3>
+        <ul class="chips"><li class="chip">React</li><li class="chip">Angular</li><li class="chip">JavaScript</li><li class="chip">HTML &amp; CSS</li><li class="chip">ASP.NET</li><li class="chip">PHP</li><li class="chip">WordPress</li><li class="chip">Git</li><li class="chip">CI/CD</li></ul>
+      </section>
+      <section>
+        <h3 class="label">Design &amp; beeld</h3>
+        <ul class="chips"><li class="chip">Figma</li><li class="chip">Lightroom</li><li class="chip">Photoshop</li></ul>
+      </section>
+      <section>
+        <h3 class="label">Soft skills</h3>
+        <ul class="bullets">
+          <li>Probleemoplossend denken</li>
+          <li>Klantgericht communiceren</li>
+          <li>Creatief en visueel sterk</li>
+          <li>Gedisciplineerd en volhardend</li>
+          <li>Zelfstandig en in team</li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="label">Talen</h3>
+        <dl class="pairs">
+          <dt>Nederlands</dt><dd>Moedertaal</dd>
+          <dt>Engels</dt><dd>C1 &middot; Gevorderd</dd>
+          <dt>Frans</dt><dd>B1 &middot; Gemiddeld</dd>
+        </dl>
+      </section>
+      <section>
+        <h3 class="label">Extra</h3>
+        <dl class="facts">
+          <div><dt>Rijbewijs</dt><dd>B (code 78)</dd></div>
+          <div><dt>Fotomateriaal</dt><dd>Sony A7 III &middot; 16&ndash;24, 24&ndash;70 en 70&ndash;300 mm</dd></div>
+        </dl>
+      </section>
+    </aside>
   </div>
+</div>
 </main>
-
-<footer class="footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <img src="images/designbymaarten.png" alt="Design By Maarten" width="190" height="44"/>
-      <p>Informatica student, fotograaf en developer uit Wechelderzande, België. Beschikbaar voor fotografie, webdesign en development projecten.</p>
-      <div class="footer-socials">
-        <a href="https://instagram.com/maartencmans" target="_blank" rel="noopener" class="footer-soc" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/maarten-ceulemans/" target="_blank" rel="noopener" class="footer-soc" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      </div>
-    </div>
-    <div>
-      <span class="footer-col-ttl">Navigatie</span>
-      <ul class="footer-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="about.html">Over mij</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="cv.html">CV</a></li>
+<footer class="site-footer">
+  <div class="container site-footer__main">
+    <h2 class="invitation">Samen iets<br>maken<span class="accent">?</span></h2>
+    <div class="site-footer__contact">
+      <a class="footer-cta__mail" href="mailto:info@mcvisuals.be">info@mcvisuals.be</a>
+      <ul class="socials" aria-label="Sociale media en contact">
+        <li><a class="socials__link" href="https://www.instagram.com/maartencmans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#instagram"></use></svg><span class="visually-hidden">Instagram</span></a></li>
+        <li><a class="socials__link" href="https://www.linkedin.com/in/maarten-ceulemans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#linkedin"></use></svg><span class="visually-hidden">LinkedIn</span></a></li>
+        <li><a class="socials__link" href="tel:+32468230822"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#phone"></use></svg><span class="visually-hidden">+32 468 23 08 22</span></a></li>
+        <li><a class="socials__link" href="https://mcvisuals.be"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#globe"></use></svg><span class="visually-hidden">mcvisuals.be</span></a></li>
       </ul>
     </div>
-    <div>
-      <span class="footer-col-ttl">Contact</span>
-      <div class="footer-contact-row"><i class="fa-solid fa-envelope"></i><a href="mailto:info@designbymaarten.com">info@designbymaarten.com</a></div>
-      <div class="footer-contact-row"><i class="fa-solid fa-phone"></i><a href="tel:+32468230822">+32 468 23 08 22</a></div>
-      <div class="footer-contact-row"><i class="fa-solid fa-location-dot"></i><span>Lille, België</span></div>
-    </div>
   </div>
-  <div class="footer-bottom">
-    <span class="footer-copy">&copy; 2026 Design By Maarten &mdash; Alle rechten voorbehouden.</span>
-    <span class="footer-made">Gemaakt met passie in België</span>
+  <div class="container site-footer__bottom">
+    <p>&copy; 2026 Maarten Ceulemans &middot; Wechelderzande (Lille), België</p>
+    <nav aria-label="Pagina's">
+      <ul class="site-footer__nav">
+          <li><a href="/projecten.html">Projecten</a></li>
+          <li><a href="/over-mij.html">Over mij</a></li>
+          <li><a href="/cv.html">CV</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>
-
-<script src="js/main.js"></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>

@@ -1,196 +1,106 @@
 <?php
-// 1. Accepteer alleen POST-verzoeken
+// Contactformulier van portfolio.mcvisuals.be
+// Met JavaScript: antwoordt met JSON. Zonder JavaScript: toont een korte bedankpagina of foutpagina.
+
+$naar_email = 'info@mcvisuals.be';
+$van_email  = 'info@mcvisuals.be'; // moet een adres op het eigen domein zijn
+
+$wil_json = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false;
+$taal = (($_POST['taal'] ?? 'nl') === 'en') ? 'en' : 'nl';
+
+$tekst = [
+    'nl' => [
+        'methode' => 'Methode niet toegestaan.',
+        'velden'  => 'Vul alle verplichte velden in.',
+        'email'   => 'Dit e-mailadres klopt niet.',
+        'fout'    => 'Je bericht is niet verstuurd. Mail me rechtstreeks op info@mcvisuals.be.',
+        'ok'      => 'Bedankt, je bericht is verstuurd. Ik antwoord via e-mail.',
+        'terug'   => 'Terug naar het formulier',
+        'home'    => 'Naar de homepage',
+        'form'    => '/contact.html',
+        'start'   => '/',
+    ],
+    'en' => [
+        'methode' => 'Method not allowed.',
+        'velden'  => 'Fill in all required fields.',
+        'email'   => 'This email address is not valid.',
+        'fout'    => 'Your message was not sent. Email me directly at info@mcvisuals.be.',
+        'ok'      => "Thanks, your message has been sent. I'll reply by email.",
+        'terug'   => 'Back to the form',
+        'home'    => 'Go to the homepage',
+        'form'    => '/en/contact.html',
+        'start'   => '/en/',
+    ],
+][$taal];
+
+function antwoord($code, $succes, $bericht) {
+    global $wil_json, $tekst, $taal;
+    http_response_code($code);
+    if ($wil_json) {
+        header('Content-Type: application/json; charset=UTF-8');
+        echo json_encode(['success' => $succes, 'message' => $bericht]);
+        exit;
+    }
+    header('Content-Type: text/html; charset=UTF-8');
+    $link = $succes ? $tekst['start'] : $tekst['form'];
+    $label = $succes ? $tekst['home'] : $tekst['terug'];
+    echo '<!DOCTYPE html><html lang="' . $taal . '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+       . '<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/styles.css"><title>Contact</title></head>'
+       . '<body><main class="container page stack"><p class="notice notice--' . ($succes ? 'success' : 'error') . '">'
+       . htmlspecialchars($bericht) . '</p><p><a class="btn" href="' . $link . '">' . $label . '</a></p></main></body></html>';
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Methode niet toegestaan.']);
-    exit;
+    antwoord(405, false, $tekst['methode']);
 }
 
-// 2. Vertel de browser dat we JSON terugsturen
-header('Content-Type: application/json; charset=UTF-8');
+// Invoercontrole
+$reden   = in_array($_POST['reden'] ?? '', ['website', 'fotografie'], true) ? $_POST['reden'] : '';
+$naam    = trim(strip_tags($_POST['naam'] ?? ''));
+$email   = trim($_POST['email'] ?? '');
+$datum   = trim(strip_tags($_POST['datum'] ?? ''));
+$soort   = trim(strip_tags($_POST['soort'] ?? ''));
+$opdracht = trim(strip_tags($_POST['opdracht'] ?? ''));
+$locatie = trim(strip_tags($_POST['locatie'] ?? ''));
+$bericht = trim(strip_tags($_POST['bericht'] ?? ''));
 
-// ==========================================
-// INSTELLINGEN
-// ==========================================
-$naar_email = 'info@designbymaarten.com';      // Het e-mailadres waar je de berichten op wilt ontvangen
-$van_domein = 'info@designbymaarten.com';      // Het afzenderadres (moet een adres op jouw server/domein zijn)
-
-// 3. Invoer ophalen en beveiligen tegen XSS
-$naam      = htmlspecialchars(strip_tags(trim($_POST['name'] ?? '')));
-$email     = htmlspecialchars(strip_tags(trim($_POST['email'] ?? '')));
-$onderwerp = htmlspecialchars(strip_tags(trim($_POST['subject'] ?? '')));
-$bericht   = htmlspecialchars(strip_tags(trim($_POST['message'] ?? '')));
-
-// 4. Validatie
-if (empty($naam) || empty($email) || empty($onderwerp) || empty($bericht)) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Vul alsjeblieft alle velden in.']);
-    exit;
+if ($reden === '' || $naam === '' || $email === '' || $bericht === '') {
+    antwoord(400, false, $tekst['velden']);
 }
-
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Ongeldig e-mailadres.']);
-    exit;
+    antwoord(400, false, $tekst['email']);
 }
 
-$datum = date('d-m-Y \o\m H:i');
+// Geen regeleinden in headers (header injection)
+$naam_header = str_replace(["\r", "\n"], ' ', $naam);
 
-// ==========================================
-// STUNNING HTML E-MAIL TEMPLATE
-// ==========================================
-$html = '
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-</head>
-<body style="margin:0; padding:0; background-color:#f4f4f4; font-family:\'Helvetica Neue\', Helvetica, Arial, sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4; padding:40px 20px;">
-    <tr>
-      <td align="center">
-        <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05);">
-          
-          <!-- Header -->
-          <tr>
-            <td style="background-color:#323232; padding:40px; text-align:center;">
-              <p style="margin:0 0 8px 0; font-size:13px; color:#ffae00; letter-spacing:2px; text-transform:uppercase; font-weight:700;">Design By Maarten</p>
-              <h1 style="margin:0; font-size:26px; font-weight:300; color:#ffffff; letter-spacing:-0.5px;">
-                Nieuw bericht ontvangen
-              </h1>
-            </td>
-          </tr>
+$onderwerp = ($reden === 'website' ? '[Website] ' : '[Fotografie] ') . 'Bericht van ' . $naam_header;
+$inhoud  = "Reden: " . ($reden === 'website' ? 'Website' : 'Fotografieopdracht') . "\n";
+$inhoud .= "Naam: $naam\n";
+$inhoud .= "E-mail: $email\n";
+if ($reden === 'website' && $opdracht !== '') {
+    $inhoud .= "Wat er nodig is: $opdracht\n";
+}
+if ($reden === 'fotografie' && $soort !== '') {
+    $inhoud .= "Soort event: $soort\n";
+}
+if ($reden === 'fotografie' && $locatie !== '') {
+    $inhoud .= "Locatie: $locatie\n";
+}
+if ($reden === 'fotografie' && $datum !== '') {
+    $inhoud .= "Datum van het event: $datum\n";
+}
+$inhoud .= "Taal van de site: $taal\n";
+$inhoud .= "Verstuurd op: " . date('d-m-Y H:i') . "\n\n";
+$inhoud .= $bericht . "\n";
 
-          <!-- Body -->
-          <tr>
-            <td style="padding:40px;">
-              <p style="margin:0 0 30px 0; font-size:16px; color:#555555; line-height:1.6;">
-                Je hebt een nieuw contactverzoek ontvangen via je portfolio website op <strong style="color:#323232;">' . $datum . '</strong>.
-              </p>
-
-              <!-- Info blokken -->
-              <table width="100%" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td style="padding-bottom:15px;">
-                    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9f9f9; border-radius:8px; border-left:4px solid #ffae00;">
-                      <tr>
-                        <td style="padding:16px 20px;">
-                          <p style="margin:0 0 4px 0; font-size:11px; color:#999999; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Naam</p>
-                          <p style="margin:0; font-size:16px; color:#323232; font-weight:600;">' . $naam . '</p>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding-bottom:15px;">
-                    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9f9f9; border-radius:8px; border-left:4px solid #ffae00;">
-                      <tr>
-                        <td style="padding:16px 20px;">
-                          <p style="margin:0 0 4px 0; font-size:11px; color:#999999; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">E-mailadres</p>
-                          <p style="margin:0; font-size:16px;">
-                            <a href="mailto:' . $email . '" style="color:#ffae00; text-decoration:none; font-weight:600;">' . $email . '</a>
-                          </p>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding-bottom:25px;">
-                    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9f9f9; border-radius:8px; border-left:4px solid #ffae00;">
-                      <tr>
-                        <td style="padding:16px 20px;">
-                          <p style="margin:0 0 4px 0; font-size:11px; color:#999999; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Onderwerp</p>
-                          <p style="margin:0; font-size:16px; color:#323232; font-weight:600;">' . $onderwerp . '</p>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Bericht -->
-              <table width="100%" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td style="background-color:#f9f9f9; border-radius:8px; border-left:4px solid #323232; padding:20px;">
-                    <p style="margin:0 0 10px 0; font-size:11px; color:#999999; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Bericht</p>
-                    <p style="margin:0; font-size:15px; color:#444444; line-height:1.8; white-space:pre-wrap;">' . $bericht . '</p>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Beantwoorden knop -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:35px;">
-                <tr>
-                  <td align="center">
-                    <a href="mailto:' . $email . '?subject=Re: ' . rawurlencode($onderwerp) . '" 
-                       style="display:inline-block; background-color:#ffae00; color:#ffffff; text-decoration:none; font-size:15px; font-weight:700; padding:16px 36px; border-radius:50px; letter-spacing:0.5px;">
-                      Beantwoord dit bericht
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Footer -->
-          <tr>
-            <td style="background-color:#fafafa; border-top:1px solid #eeeeee; border-radius:0 0 12px 12px; padding:24px 40px; text-align:center;">
-              <p style="margin:0; font-size:12px; color:#aaaaaa; line-height:1.6;">
-                Dit bericht is automatisch verstuurd via het contactformulier op je website.<br />
-                Reageer direct via de oranje knop hierboven.
-              </p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-';
-
-// ==========================================
-// PLAINTEXT FALLBACK (Voor e-mail clients zonder HTML)
-// ==========================================
-$plaintext  = "Nieuw bericht via Design By Maarten ($datum)\n";
-$plaintext .= "========================================\n\n";
-$plaintext .= "Naam:      $naam\n";
-$plaintext .= "E-mail:    $email\n";
-$plaintext .= "Onderwerp: $onderwerp\n\n";
-$plaintext .= "Bericht:\n$bericht\n";
-
-// ==========================================
-// E-MAIL HEADERS & VERZENDEN
-// ==========================================
-$boundary = '----=_Part_' . md5(uniqid());
-
-$headers  = "From: Design By Maarten Website <$van_domein>\r\n";
-$headers .= "Reply-To: $naam <$email>\r\n";
+$headers  = "From: Portfolio Maarten Ceulemans <$van_email>\r\n";
+$headers .= "Reply-To: $naam_header <$email>\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
-$headers .= "Content-Type: multipart/alternative; boundary=\"$boundary\"\r\n";
-$headers .= "X-Mailer: PHP/" . phpversion();
+$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
-// Multipart Body samenstellen
-$body  = "--$boundary\r\n";
-$body .= "Content-Type: text/plain; charset=UTF-8\r\n";
-$body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-$body .= $plaintext . "\r\n";
-
-$body .= "--$boundary\r\n";
-$body .= "Content-Type: text/html; charset=UTF-8\r\n";
-$body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-$body .= $html . "\r\n";
-$body .= "--$boundary--";
-
-$onderwerp_mail = 'Nieuw bericht van ' . $naam . ' via je portfolio';
-
-// Mail daadwerkelijk versturen
-if (mail($naar_email, $onderwerp_mail, $body, $headers)) {
-    echo json_encode(['success' => true]);
-} else {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Verzenden mislukt. Controleer je server instellingen.']);
+if (mail($naar_email, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', $inhoud, $headers)) {
+    antwoord(200, true, $tekst['ok']);
 }
+antwoord(500, false, $tekst['fout']);

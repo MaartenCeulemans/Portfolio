@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Maarten Ceulemans</title>
+  <meta name="description" content="Contact Maarten Ceulemans for a website or a photography assignment.">
+  <link rel="alternate" hreflang="en" href="https://portfolio.mcvisuals.be/en/contact.html">
+  <link rel="alternate" hreflang="nl" href="https://portfolio.mcvisuals.be/contact.html">
+  <link rel="icon" type="image/svg+xml" href="/images/logo/favicon.svg">
+  <link rel="icon" type="image/png" href="/images/favicon.png" sizes="any">
+  <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#inhoud">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__name" href="/en/index.html"><img class="site-header__logo" src="/images/logo/logo-mark.svg" width="128" height="128" alt="">Maarten Ceulemans</a>
+    <nav class="nav" aria-label="Main menu">
+<a class="nav__link" href="/en/index.html">Home</a>
+      <a class="nav__link" href="/en/projects.html">Projects</a>
+      <a class="nav__link" href="/en/about.html">About</a>
+      <a class="nav__link" href="/en/cv.html">CV</a>
+    </nav>
+    <div class="tools">      <a class="nav__link nav__lang" href="/contact.html" hreflang="nl" lang="nl"><span aria-hidden="true">NL</span><span class="visually-hidden">Nederlands</span></a>      <a class="nav__cta" href="/en/contact.html" aria-current="page">Contact</a></div>
+  </div>
+</header>
+<main id="inhoud">
+<header class="page-hero">
+  <div class="container page-hero__inner">
+    <div class="page-hero__text">
+      <p class="label">Contact</p>
+      <h1>Website or photo shoot<span class="accent">?</span></h1>
+      <p class="lead">Two steps: choose what you're getting in touch about, then fill in your details. I reply by email.</p>
+    </div>
+  </div>
+</header>
+
+<div class="section inquiry">
+  <div class="container split">
+    <div class="split__main">
+    <form class="form" action="/contact-handler.php" method="post" novalidate data-contact-form
+          data-msg-required-reden="Choose why you are getting in touch: a website or photography."
+          data-msg-required-naam="Fill in your name."
+          data-msg-required-email="Fill in your email address, e.g. name@example.com."
+          data-msg-invalid-email="This email address doesn't look right. Check it, e.g. name@example.com."
+          data-msg-required-bericht="Write a short message, so I know what it is about."
+          data-msg-summary="The form has not been sent yet. Fix the fields marked in red."
+          data-msg-loading="Sending..."
+          data-msg-success-title="Thanks, your message has been sent."
+          data-msg-success="I'll reply by email to the address you gave."
+          data-msg-error-title="Your message was not sent."
+          data-msg-error="Something went wrong while sending. Try again, or email me directly at <a href=&quot;mailto:info@mcvisuals.be&quot;>info@mcvisuals.be</a>."
+          data-hint-website="Tell me briefly about your company or club, what the website should do and whether there is a site already."
+          data-hint-fotografie="Tell me briefly about the event: what, for whom and what you expect.">
+
+      <ol class="steps" aria-label="Steps" data-steps hidden>
+        <li class="steps__item" aria-current="step" data-step-indicator="1">What for</li>
+        <li class="steps__item" data-step-indicator="2">Your message</li>
+      </ol>
+
+      <div class="notice" role="status" aria-live="polite" data-form-status></div>
+
+      <div class="form-step" data-step="1">
+        <fieldset class="fieldset" data-field="reden" aria-describedby="reden-fout">
+          <legend class="fieldset__legend form-step__title">What are you getting in touch about?</legend>
+          <div class="choices choices--cards">
+            <label class="choice"><input type="radio" name="reden" value="website" required> <span class="choice__title">Website</span> <span class="choice__text">You want a new website for your company, club or yourself.</span></label>
+            <label class="choice"><input type="radio" name="reden" value="fotografie"> <span class="choice__title">Photography</span> <span class="choice__text">You want an event, party, artist, wedding or corporate event photographed.</span></label>
+          </div>
+          <p class="field__error" id="reden-fout"></p>
+        </fieldset>
+        <button class="btn" type="button" data-next hidden>Next step</button>
+      </div>
+
+      <div class="form-step" data-step="2">
+        <h2 class="form-step__title" tabindex="-1" data-step-title hidden>Tell me more</h2>
+        <p class="form-summary" data-summary hidden><span>Chosen: <strong data-summary-value></strong></span> <button class="btn-back" type="button" data-back>Change</button></p>
+
+        <div class="field" data-website hidden>
+          <label class="field__label" for="scope">What do you need? <span class="muted">(optional)</span></label>
+          <select class="field__input" id="scope" name="opdracht">
+            <option value="">Choose an option</option>
+            <option>A new website</option><option>A redesign</option><option>Changes to an existing website</option><option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field" data-only-for="fotografie">
+          <label class="field__label" for="soort">Type of event <span class="muted">(optional)</span></label>
+          <select class="field__input" id="soort" name="soort">
+            <option value="">Choose a type</option>
+            <option>Festival</option>
+            <option>Party</option>
+            <option>Concert or performance</option>
+            <option>Wedding</option>
+            <option>Corporate event</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="field-row" data-only-for="fotografie">
+          <div class="field">
+            <label class="field__label" for="datum">Date of the event <span class="muted">(optional)</span></label>
+            <input class="field__input" type="date" id="datum" name="datum">
+          </div>
+          <div class="field">
+            <label class="field__label" for="locatie">Location <span class="muted">(optional)</span></label>
+            <input class="field__input" type="text" id="locatie" name="locatie" placeholder="e.g. Antwerp">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="naam">Name</label>
+            <input class="field__input" type="text" id="naam" name="naam" autocomplete="name" required aria-describedby="naam-fout">
+            <p class="field__error" id="naam-fout"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="email">Email address</label>
+            <input class="field__input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-fout">
+            <p class="field__error" id="email-fout"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="bericht">Message</label>
+          <p class="field__hint" id="bericht-hint" data-hint>For a website: what it should do. For a photo shoot: which event and where.</p>
+          <textarea class="field__input" id="bericht" name="bericht" rows="6" required aria-describedby="bericht-hint bericht-fout"></textarea>
+          <p class="field__error" id="bericht-fout"></p>
+        </div>
+
+        <div class="review" data-review hidden>
+          <h3>Your request</h3>
+          <p data-review-details></p>
+          <p data-review-contact></p>
+        </div>
+        <input type="hidden" name="taal" value="en">
+        <div class="actions">
+          <button class="btn" type="submit" data-submit>Send message</button>
+          <button class="btn-back" type="button" data-back hidden>Previous step</button>
+        </div>
+      </div>
+    </form>
+    </div>
+    <aside class="split__side" aria-label="Contact details">
+      <section>
+        <h2 class="label">Directly</h2>
+        <ul class="contact-list">
+          <li><a href="mailto:info@mcvisuals.be"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#mail"></use></svg>info@mcvisuals.be</a></li>
+          <li><a href="tel:+32468230822"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#phone"></use></svg>+32 468 23 08 22</a></li>
+          <li><a href="https://www.linkedin.com/in/maarten-ceulemans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#linkedin"></use></svg>in/maarten-ceulemans</a></li>
+          <li><a href="https://www.instagram.com/maartencmans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#instagram"></use></svg>@maartencmans</a></li>
+          <li><span class="contact-list__item"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#pin"></use></svg>Wechelderzande (Lille), Belgium</span></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__main">
+    <h2 class="invitation">Work<br>together<span class="accent">?</span></h2>
+    <div class="site-footer__contact">
+      <a class="footer-cta__mail" href="mailto:info@mcvisuals.be">info@mcvisuals.be</a>
+      <ul class="socials" aria-label="Social media and contact">
+        <li><a class="socials__link" href="https://www.instagram.com/maartencmans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#instagram"></use></svg><span class="visually-hidden">Instagram</span></a></li>
+        <li><a class="socials__link" href="https://www.linkedin.com/in/maarten-ceulemans/"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#linkedin"></use></svg><span class="visually-hidden">LinkedIn</span></a></li>
+        <li><a class="socials__link" href="tel:+32468230822"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#phone"></use></svg><span class="visually-hidden">+32 468 23 08 22</span></a></li>
+        <li><a class="socials__link" href="https://mcvisuals.be"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#globe"></use></svg><span class="visually-hidden">mcvisuals.be</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>&copy; 2026 Maarten Ceulemans &middot; Wechelderzande (Lille), Belgium</p>
+    <nav aria-label="Pages">
+      <ul class="site-footer__nav">
+          <li><a href="/en/projects.html">Projects</a></li>
+          <li><a href="/en/about.html">About</a></li>
+          <li><a href="/en/cv.html">CV</a></li>
+          <li><a href="/en/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="/js/main.js" defer></script>
+</body>
+</html>
