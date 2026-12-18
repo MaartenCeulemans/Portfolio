@@ -36,6 +36,10 @@ jobs:
             exit 1
           fi
 
+      - name: Check PHP syntax
+        run: |
+          for f in $(git ls-files '*.php'); do php -l "$f"; done
+
       - name: List files to upload and delete
         run: |
           BEFORE="${{ github.event.before }}"
