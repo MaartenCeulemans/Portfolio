@@ -100,7 +100,8 @@ $headers .= "Reply-To: $naam_header <$email>\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
-if (mail($naar_email, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', $inhoud, $headers)) {
+// -f zet de envelope sender op het eigen domein, zodat SPF klopt en de mail niet als spam wordt geweigerd
+if (mail($naar_email, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', $inhoud, $headers, '-f' . $van_email)) {
     antwoord(200, true, $tekst['ok']);
 }
 antwoord(500, false, $tekst['fout']);

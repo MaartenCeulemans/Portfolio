@@ -7,4 +7,4 @@ Welke toon? Informeel, maar professioneel. Nuchter, met een droog randje.
 Waarom? Ik zoek opdrachten in webdesign en fotografie, en wil mijn werk op één plek tonen.
 Visueel idee: de site sluit aan bij mijn eigen merk. Donkere secties en koraal uit mcvisuals.be, lichte secties en grote Anton-koppen uit portfolio.mcvisuals.be, met het MC-Visuals-logo. Donker voor de foto's, licht voor het lezen.
 Route: site in code (statische HTML en CSS), Nederlands en Engels.
-Live: portfolio.mcvisuals.be (verhuist van portfolio.designbymaarten.com).
+Live: portfolio.mcvisuals.be (verhuisd van portfolio.designbymaarten.com, dat oude adres stuurt door).

@@ -104,9 +104,9 @@ Teksten komen uit `content.md` of mijn cv. Verzin er geen bij zonder toestemming
 - Altijd `width` en `height` op `<img>`, en `loading="lazy"` behalve voor de eerste foto van een pagina.
 
 ## Online zetten
-- Push naar `main` zet gewijzigde bestanden via `.github/workflows/deploy.yml` (FTP) online op portfolio.mcvisuals.be.
+- Push naar `main` zet gewijzigde bestanden via `.github/workflows/deploy.yml` (FTP) online op portfolio.mcvisuals.be. Manueel starten (Run workflow) zet alle bestanden online. De FTP-gegevens staan als secrets in GitHub.
 - Draai eerst `python build.py` en commit de gegenereerde pagina's mee.
-- Het contactformulier stuurt via `contact-handler.php` naar info@mcvisuals.be. Enkel op portfolio.mcvisuals.be verstuurt het formulier echt; op elke andere host (zoals lokaal) opent `js/main.js` na de controle een e-mailconcept in je mailapp. Zonder JavaScript werkt de POST naar PHP gewoon.
+- Het contactformulier stuurt via `contact-handler.php` naar info@mcvisuals.be. Online verstuurt het formulier echt; lokaal (localhost, 127.0.0.1, `.test` of een bestand) opent `js/main.js` na de controle een e-mailconcept in je mailapp. Zonder JavaScript werkt de POST naar PHP gewoon.
 
 ## Ontwerpverslag
 - `ontwerpverslag.md` met de drie verkende richtingen (`docs/index.jpg`, `docs/split.jpg`, `docs/podium.jpg`) en de schermafbeeldingen voor/na in `screenshots/`.

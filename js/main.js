@@ -154,7 +154,9 @@
   var msg = form.dataset;
   var statusBox = form.querySelector('[data-form-status]');
   var submit = form.querySelector('[data-submit]');
-  const draft = location.hostname !== 'portfolio.mcvisuals.be';
+  // Lokaal (geen PHP) opent het formulier een e-mailconcept; online verstuurt het via contact-handler.php.
+  const draft = location.protocol === 'file:' ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$|\.(localhost|test)$/.test(location.hostname);
   const english = document.documentElement.lang === 'en';
   if (draft) submit.textContent = english ? 'Open email draft' : 'Open e-mailconcept';
   var submitLabel = submit.textContent;

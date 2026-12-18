@@ -1,3 +1,10 @@
 ErrorDocument 403 /403.html
 ErrorDocument 404 /404.html
 ErrorDocument 500 /500.html
+
+# Oud adres: stuur portfolio.designbymaarten.com door naar portfolio.mcvisuals.be
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} designbymaarten\.com$ [NC]
+RewriteRule ^(.*)$ https://portfolio.mcvisuals.be/$1 [R=301,L]
+</IfModule>
