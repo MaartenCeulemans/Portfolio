@@ -104,7 +104,7 @@ Teksten komen uit `content.md` of mijn cv. Verzin er geen bij zonder toestemming
 - Altijd `width` en `height` op `<img>`, en `loading="lazy"` behalve voor de eerste foto van een pagina.
 
 ## Online zetten
-- Push naar `main` zet gewijzigde bestanden via `.github/workflows/deploy.yml` (FTP) online op portfolio.mcvisuals.be. Manueel starten (Run workflow) zet alle bestanden online. De FTP-gegevens staan als secrets in GitHub.
+- Push naar `main` zet via `.github/workflows/deploy.yml` (FTP) alle bestanden online die sinds de vorige push veranderden, en verwijdert online wat uit de repo verdween. `src/`, `docs/`, `screenshots/`, `build.py`, `brief.txt` en `.md`-bestanden gaan niet online. De workflow stopt als `python build.py` nog iets zou wijzigen, en controleert achteraf of elk bestand online gelijk is aan de repo. Manueel starten (Run workflow) zet alle bestanden online. De FTP-gegevens staan als secrets in GitHub.
 - Draai eerst `python build.py` en commit de gegenereerde pagina's mee.
 - Het contactformulier stuurt via `contact-handler.php` naar info@mcvisuals.be. Online verstuurt het formulier echt; lokaal (localhost, 127.0.0.1, `.test` of een bestand) opent `js/main.js` na de controle een e-mailconcept in je mailapp. Zonder JavaScript werkt de POST naar PHP gewoon.
 

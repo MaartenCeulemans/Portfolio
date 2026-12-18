@@ -8,3 +8,14 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} designbymaarten\.com$ [NC]
 RewriteRule ^(.*)$ https://portfolio.mcvisuals.be/$1 [R=301,L]
 </IfModule>
+
+# Browsers vragen pagina's, CSS en JS bij elk bezoek opnieuw na (snel dankzij Last-Modified),
+# zodat een nieuwe deploy meteen zichtbaar is. Foto's mogen een week in de cache.
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|css|js|svg)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(jpe?g|png|webp|ttf|woff2?|pdf)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
