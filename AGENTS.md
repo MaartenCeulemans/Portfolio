@@ -96,6 +96,6 @@ Teksten komen uit mijn cv, van mcvisuals.be of van mij. Verzin er geen bij zonde
 ## Online zetten
 - Eerst `python build.py`, dan alles committen. Anders stopt `.github/workflows/deploy.yml`
 - Een push naar `main` zet via FTP online wat veranderde, en verwijdert online wat uit de repo verdween
-- `src/`, `docs/`, `screenshots/`, `build.py`, `brief.txt` en `.md`-bestanden gaan niet online
+- `src/`, `docs/`, `build.py`, `brief.txt` en `.md`-bestanden gaan niet online
 - Alles opnieuw online zetten kan op GitHub met "Run workflow". De FTP-gegevens staan daar als secrets
 - Het formulier mailt via `contact-handler.php` naar info@mcvisuals.be. Lokaal opent het je mailprogramma

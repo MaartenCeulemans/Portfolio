@@ -19,3 +19,6 @@ Header set Cache-Control "no-cache"
 Header set Cache-Control "public, max-age=604800"
 </FilesMatch>
 </IfModule>
+
+# Het oude cv stuurt door naar het nieuwe
+Redirect 301 /CV_Maarten_Ceulemans.pdf /CV_Maarten_Ceulemans_2026.pdf
