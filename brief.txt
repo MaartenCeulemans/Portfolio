@@ -7,4 +7,4 @@ Welke toon? Informeel, maar professioneel.
 Waarom? Ik zoek opdrachten in webdesign en fotografie, en wil mijn werk op één plek tonen.
 Stijl? Een combinatie van mijn twee sites. Donker en koraal van mcvisuals.be, licht met grote koppen van portfolio.mcvisuals.be. Met het logo van MC Visuals.
 Hoe? In code, met HTML en CSS. Nederlands en Engels.
-Waar? portfolio.mcvisuals.be
+Waar? portfolio.mcvisuals.be. Het oude adres portfolio.designbymaarten.com stuurt door.
