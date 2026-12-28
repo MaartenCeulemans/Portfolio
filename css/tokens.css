@@ -105,7 +105,6 @@
   --space-edge: clamp(1.1rem, 6vw, 6rem);
   --space-hero: clamp(3.5rem, 5vw, 5rem);
   --space-nav: clamp(1rem, 2.5vw, 3rem);
-  --size-reel: 4rem;
   --size-action: 3.25rem;
   --size-copy: 29rem;
   --size-feature: clamp(2.4rem, 3.65vw, 3.75rem);
@@ -116,7 +115,7 @@
   --color-frame-muted: #c6c4ca;
   --color-control: #77757c;
   --color-paper: #f7f6f3;
-  --shadow-photo: inset 5vw 0 5vw 0 var(--color-frame), inset 0 -4vw 4vw -1vw var(--color-frame);
+  --shadow-photo: inset 9vw 0 7vw -2vw var(--color-frame), inset 0 -5vw 5vw -1vw var(--color-frame);
 }
 @media(max-width: 850px) {
  :root {--font-size-hero: 15.8vw; --font-size-hero-en: 11.6vw; --space-hero: 2.5rem; --size-photo: 100vw; --shadow-photo: inset 0 5vw 5vw var(--color-frame), inset 0 -5vw 5vw var(--color-frame);}
@@ -140,7 +139,6 @@
   --space-device-edge: 8%;
   /* Overige maten */
   --space-underline-offset: 0.2em;
-  --line-height-none: 1;
   --line-height-hero: 1.02;
   --line-height-display-tight: 1.04;
   --line-height-intro: 1.55;
@@ -150,7 +148,6 @@
   --scale-press: 0.97;
   --size-hero-copy: 39vw;
   --size-pager-thumb: 30%;
-  --size-reel-start: 25%;
   --position-hero-photo: 50% 32%;
   --size-viewport: 100vh;
   --size-hero-photo-mobile: 65vw;
@@ -164,7 +161,6 @@
   --shadow-device: 0 .7em 1.4em -.45em rgb(14 10 19 / .4);
   --font-size-case: clamp(2.4rem, 4.8vw, 4.75rem);
   --font-size-footer: clamp(3.25rem, 7.4vw, 7.5rem);
-  --font-size-quote: clamp(1.3rem, 1.8vw, 1.8rem);
   --space-print: .5rem;
   --font-size-print: 10pt;
   --font-size-print-head: 19pt;
@@ -172,7 +168,5 @@
   --size-gallery-wide: min(46vw, 44rem);
   --size-form-aside: 21rem;
   --motion-image: 320ms;
-  --shadow-photo-wide: inset 9vw 0 7vw -2vw var(--color-frame), inset 0 -5vw 5vw -1vw var(--color-frame);
 }
-@media (min-width: 851px) { :root { --shadow-photo: var(--shadow-photo-wide); } }
 @media (prefers-reduced-motion: reduce) { :root { --motion-image: 0ms; } }

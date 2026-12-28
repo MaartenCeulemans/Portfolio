@@ -27,9 +27,8 @@
       slides[active].hidden = true;
       active = (active + delta + slides.length) % slides.length;
       slides[active].hidden = false;
-      reel.querySelector('b').textContent = String(active + 1).padStart(2, '0');
+      reel.querySelector('b').textContent = active + 1;
       reel.querySelector('.caption').textContent = slides[active].dataset.title;
-      reel.style.setProperty('--progress', 100 * (active + 1) / slides.length + '%');
     }
     reel.querySelectorAll('button').forEach((button, i) => {
       button.addEventListener('click', () => move(i ? 1 : -1));
@@ -59,8 +58,10 @@
   if (category !== 'alles' && document.querySelector('.case')) {
     updateLinks('.nav__lang, .pager a, .case .link-arrow--back, .nav__link[aria-current]', category);
     const back = document.querySelector('.case .link-arrow--back');
-    back.textContent = category === 'development' ? 'Development'
-      : document.documentElement.lang === 'en' ? 'Photography' : 'Fotografie';
+    const en = document.documentElement.lang === 'en';
+    back.textContent = category === 'development'
+      ? (en ? 'Websites and apps' : 'Websites en apps')
+      : (en ? 'Photography' : 'Fotografie');
   }
   document.querySelectorAll('[data-filter]').forEach(function (root) {
     var group = root.querySelector('[data-filter-buttons]');
